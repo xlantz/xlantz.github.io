@@ -1,7 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import BookBand from '../components/BookBand.astro';
+import ShelfCards from '../components/ShelfCards.astro';
+import HebrewBand from '../components/HebrewBand.astro';
+import LatestList from '../components/LatestList.astro';
+import SignupBlock from '../components/SignupBlock.astro';
+import { getPublishedPosts, getShelvesWithPosts } from '../lib/posts';
 import { site } from '../site.config';
+
+const shelves = await getShelvesWithPosts();
+const latest = (await getPublishedPosts()).slice(0, 3);
 ---
 <Base title={site.name}>
-  <section class="wrap"><h1>{site.name}</h1></section>
+  <Hero />
+  <BookBand />
+  {shelves.length > 0 && <ShelfCards shelves={shelves} />}
+  <HebrewBand />
+  {latest.length > 0 && <LatestList posts={latest} />}
+  <div class="wrap" id="signup-home"><SignupBlock id="home" /></div>
 </Base>

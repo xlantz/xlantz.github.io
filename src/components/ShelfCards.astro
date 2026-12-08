@@ -1,0 +1,25 @@
+---
+import type { Shelf } from '../data/shelves';
+interface Props { shelves: Shelf[] }
+const { shelves } = Astro.props;
+const cols = Math.min(shelves.length, 4);
+---
+<section class="wrap shelves">
+  <h2>Start with a shelf</h2>
+  <div class={`grid-${Math.max(cols, 2)}`}>
+    {shelves.map((s) => (
+      <a class="card" href={`/writing/${s.id}/`}>
+        <span class="t">{s.title}</span>
+        <span class="b">{s.blurb}</span>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .shelves { padding-top: 72px; display: flex; flex-direction: column; gap: 24px; }
+  h2 { font-size: 34px; }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 26px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; color: var(--ink); }
+  .card:hover { border-color: var(--accent); }
+  .t { font-family: var(--serif); font-size: 23px; font-weight: 600; }
+  .b { color: var(--muted); font-size: 15px; }
+</style>
