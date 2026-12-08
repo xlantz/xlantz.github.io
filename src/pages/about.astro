@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+const hobbies = [
+  ['Learning languages', "Polish from two years in Poland, Russian in college, and now Biblical Hebrew and Greek. I dabble in many more just for the joy of it."],
+  ['Strategy and stealth games', "Give me the sniper, the medic or the trap-maker. I'd rather outthink you than outgun you."],
+  ['Playing chess', 'Same instinct, fewer explosions.'],
+  ['Math, for fun', 'I am working my way through math and computing on my Math Journey site.'],
+  ['Exercise', 'A daily habit that keeps the rest of it running.'],
+  ['Reading people and stories', 'Pulling meaning out of books and movies, and figuring out why people think and act the way they do.'],
+];
+---
+<Base title="About" description="About Alex Lanterman.">
+  <section class="wrap about">
+    <img src={site.photo} alt="Portrait of Alex Lanterman" width="320" height="400" />
+    <div class="text">
+      <h1>About</h1>
+      <p>I fell in love with language before I could explain why. It started with Spanish in kindergarten. In eighth grade I cycled through Latin, Spanish, French and German, and then high school German nearly convinced me I was hopeless at it. Two years of Polish on a mission for The Church of Jesus Christ of Latter-day Saints in Poland proved otherwise, and Russian in college came quickly after.</p>
+      <p>I studied linguistics at BYU, later picked up software engineering, and have worked as a freelance Polish and Russian translator and interpreter. Today I work in finance, which taught me to follow the money. That's the mix behind everything here: how language works, how it's used to persuade, and what the numbers say when someone's selling you something.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2 class="h">When I'm not working</h2>
+    <div class="grid-3">
+      {hobbies.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+    <p class="past">Growing up I also played French horn, clarinet and guitar. They're on the shelf for now.</p>
+  </section>
+</Base>
+<style>
+  .about { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .about img { flex: 0 1 320px; width: 320px; height: 400px; object-fit: cover; object-position: center 20%; border-radius: 160px 160px 12px 12px; margin: 0 auto; }
+  .text { flex: 999 1 420px; }
+  h1 { font-size: 48px; margin-bottom: 16px; }
+  .h { font-size: 32px; margin: 56px 0 20px; }
+  .card { padding: 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
+  .card h3 { font-size: 21px; margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .past { margin-top: 24px; color: var(--muted); }
+</style>

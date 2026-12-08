@@ -19,8 +19,7 @@ export const site = {
   },
   photo: '/images/alex-lanterman.jpg',
   newsletter: {
-    // TODO(Alex): replace YOUR-BUTTONDOWN-USERNAME after creating the Buttondown account.
-    formAction: 'https://buttondown.com/api/emails/embed-subscribe/YOUR-BUTTONDOWN-USERNAME',
+    formAction: 'https://buttondown.com/api/emails/embed-subscribe/xlantz',
     freeChapterPath: '/read/PLACEHOLDER/',
   },
 } as const;

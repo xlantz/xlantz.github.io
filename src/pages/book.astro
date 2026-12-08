@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import SignupBlock from '../components/SignupBlock.astro';
+import { site } from '../site.config';
+const parts = [
+  ['Before you start', 'What language is, the myths that hold people back, and the money and brain benefits nobody warns you about.'],
+  ['How learning works', 'The big picture of acquiring a language, the methods and techniques that work, and how progress is measured.'],
+  ['The building blocks', 'Sounds, writing systems, common phrases and the grammar every learner should know, explained without the jargon.'],
+  ['Words, meaning and culture', 'Cognates, false friends, idioms, and the culture that lives inside a language.'],
+  ['Put it to work', 'My seven-step build for learning any language, plus practice you can start today.'],
+];
+---
+<Base title={site.book.title} description={`${site.book.title}: ${site.book.subtitle}.`} image={site.book.cover}>
+  <section class="wrap book">
+    <img src={site.book.cover} alt={`Cover of ${site.book.title}`} width="320" height="480" />
+    <div class="text">
+      <p class="eyebrow">The book</p>
+      <h1>{site.book.title}</h1>
+      <p class="sub">{site.book.subtitle}.</p>
+      <p>I spent my first year of high school German collecting C's, D's and F's, and decided I was just bad at languages. Months later, living with German host families, people mistook me for a native speaker. Nothing about my brain had changed. What changed was how I was learning.</p>
+      <p>This book hands you the tools linguists actually use to understand how language works: the ones most learners never get. It's backed by real, cited research and written for anyone who's ever said "I'm not a language person."</p>
+      <a class="btn" href={site.book.amazonUrl}>Buy on Amazon</a>
+    </div>
+  </section>
+  <section class="narrow inside">
+    <h2>What's inside</h2>
+    <ol>{parts.map(([t, d]) => <li><strong>{t}.</strong> {d}</li>)}</ol>
+    <SignupBlock id="book" />
+  </section>
+</Base>
+<style>
+  .book { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .book img { flex: 0 1 320px; width: 320px; border-radius: 4px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); margin: 0 auto; }
+  .text { flex: 999 1 420px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .text p { margin: 0; }
+  h1 { font-size: 48px; }
+  .sub { font-size: 20px; color: var(--rust); font-style: italic; }
+  .inside { margin-top: 56px; }
+  .inside h2 { font-size: 32px; margin-bottom: 16px; }
+  .inside li { margin-bottom: 10px; }
+</style>

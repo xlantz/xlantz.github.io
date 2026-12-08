@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import SignupBlock from '../../components/SignupBlock.astro';
+import { getStartHere } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getStartHere()).length ? [{ params: { all: undefined } }] : [];
+}
+const picks = await getStartHere();
+---
+<Base title="Start here" description="The best place to start.">
+  <section class="narrow page">
+    <h1>Start here</h1>
+    <p class="lead">New here? These are the posts I'd hand a friend first.</p>
+    <div class="list">{picks.map((p) => <PostCard post={p} />)}</div>
+    <SignupBlock id="start" />
+  </section>
+</Base>
+<style>
+  .page { padding-top: 32px; }
+  h1 { font-size: 48px; margin-bottom: 12px; }
+  .lead { color: var(--muted); }
+  .list { border-bottom: 1px solid var(--rule); }
+</style>
