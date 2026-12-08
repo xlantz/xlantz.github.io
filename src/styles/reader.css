@@ -1,0 +1,6 @@
+.reader-article { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.print-note { display: none; }
+@media print {
+  .reader-article, header, footer, .site-header, .site-footer { display: none !important; }
+  .print-note { display: block !important; font: 16px/1.5 Georgia, serif; padding: 48px; }
+}

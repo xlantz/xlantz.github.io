@@ -1,0 +1,13 @@
+---
+interface Props { sources: { label: string; url: string }[] }
+const { sources } = Astro.props;
+---
+<aside class="sources">
+  <h2>Sources</h2>
+  <ul>{sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+</aside>
+<style>
+  .sources { margin: 40px 0; padding: 24px 28px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
+  .sources h2 { font-size: 20px; margin-bottom: 8px; }
+  .sources ul { margin: 0; padding-left: 20px; }
+</style>

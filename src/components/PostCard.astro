@@ -1,0 +1,17 @@
+---
+import { shelfById } from '../data/shelves';
+import { postUrl, type Post } from '../lib/posts';
+interface Props { post: Post }
+const { post } = Astro.props;
+const kind = post.data.youtubeId ? 'Video + post' : 'Post';
+---
+<a class="row" href={postUrl(post)}>
+  <span class="t">{post.data.title}</span>
+  <span class="m">{shelfById(post.data.shelf).title} · {kind}</span>
+</a>
+<style>
+  .row { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; padding: 20px 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+  .row:hover .t { color: var(--accent); }
+  .t { font-size: 20px; font-weight: 500; }
+  .m { color: var(--soft); font-size: 14px; }
+</style>

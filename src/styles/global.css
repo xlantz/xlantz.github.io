@@ -1,0 +1,43 @@
+:root {
+  --ground: #f7f2ea;
+  --ink: #23201c;
+  --muted: #4a443c;
+  --soft: #6b6358;
+  --accent: #3f5679;
+  --accent-hover: #2c3e5a;
+  --rust: #a4471f;
+  --card: #fffdf9;
+  --rule: #e3d9ca;
+  --band: #eae3d6;
+  --serif: Fraunces, Georgia, serif;
+  --sans: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.narrow { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 6px; border: 0; background: var(--accent); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--accent-hover); color: #fff; }
+.btn-ghost { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.btn-ghost:hover { background: var(--accent); color: #fff; }
+.btn-light { background: var(--ground); color: var(--ink); }
+.btn-light:hover { background: #fff; color: var(--ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.prose h2 { font-size: 30px; margin: 40px 0 12px; }
+.prose h3 { font-size: 23px; margin: 32px 0 10px; }
+.prose p, .prose ul, .prose ol { margin: 0 0 18px; }
+.prose blockquote { margin: 0 0 18px; padding-left: 18px; border-left: 3px solid var(--rule); color: var(--muted); }
+@media (max-width: 720px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .wrap { padding: 0 20px; }
+  body { font-size: 16px; }
+}

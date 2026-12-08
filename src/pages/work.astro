@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+<Base title="Work" description="Alex Lanterman's finance work and background.">
+  <section class="narrow page">
+    <h1>Work</h1>
+    <p class="lead">By day I work in finance at a consumer auto-finance company, where I've spent three years on both the credit-risk side and the financial-operations side. It's where I learned to read the numbers behind a business, and to spot when they don't add up.</p>
+
+    <h2>Making the numbers honest and fast</h2>
+    <p>I've automated 13 finance processes, from daily reconciliations to month-end reporting, using Python, SQL, Excel VBA and small internal web apps. Together they reclaim about 66 hours of manual work a month, a roughly 62% efficiency gain, and they replace error-prone manual entry with clean, auditable processes.</p>
+
+    <h2>Experience</h2>
+    <ul class="roles">
+      <li><strong>Accounting Analyst</strong>, Arivo Acceptance · April 2024 to present</li>
+      <li><strong>Revenue Recovery Specialist</strong>, Arivo Acceptance · November 2023 to April 2024. Managed an $8M auto-loan portfolio and negotiated repayment plans.</li>
+      <li><strong>Marketing, sales and entrepreneurial ventures</strong> · 2016 to 2023. Advised 100+ small businesses on growth and marketing.</li>
+    </ul>
+
+    <h2>Education</h2>
+    <ul class="roles">
+      <li>MBA, Finance &amp; Strategy, University of Utah Eccles School of Business (expected 2028)</li>
+      <li>BA, Linguistics, Brigham Young University (2023)</li>
+      <li>Software Development Certificate, BYU–Idaho (2025)</li>
+      <li>Data Analytics Certificate, Google (2024)</li>
+    </ul>
+
+    <h2>Recognition</h2>
+    <ul class="roles">
+      <li>Teamwork Award, 2026; Key Contributor Award, 2025 and 2026</li>
+      <li>Eagle Scout</li>
+    </ul>
+
+    <p class="more">For my full résumé, connect with me on <a href={site.links.linkedin}>LinkedIn</a>.</p>
+  </section>
+</Base>
+<style>
+  .page { padding-top: 32px; }
+  h1 { font-size: 48px; margin-bottom: 16px; }
+  h2 { font-size: 26px; margin: 36px 0 10px; }
+  .lead { font-size: 19px; color: var(--muted); }
+  .roles { padding-left: 20px; }
+  .roles li { margin-bottom: 8px; }
+  .more { margin-top: 32px; }
+</style>

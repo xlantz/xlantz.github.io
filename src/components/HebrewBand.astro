@@ -1,0 +1,19 @@
+---
+import { site } from '../site.config';
+---
+<section class="wrap">
+  <div class="hb">
+    <div class="text">
+      <p class="eyebrow">Learning in public</p>
+      <h2>I'm learning Biblical Hebrew, and sharing what the original words reveal.</h2>
+      <p>Read my scripture and languages notes, and see how ancient words shed light on persuasion today.</p>
+    </div>
+    <a class="btn btn-ghost" href={site.links.scripture}>Visit the scripture site</a>
+  </div>
+</section>
+<style>
+  .hb { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; padding: 32px; background: var(--band); border-radius: 10px; }
+  .text { flex: 999 1 420px; display: flex; flex-direction: column; gap: 8px; }
+  h2 { font-size: 28px; line-height: 1.2; }
+  p:not(.eyebrow) { margin: 0; color: var(--muted); }
+</style>

@@ -1,0 +1,29 @@
+---
+import { site } from '../site.config';
+---
+<section class="band">
+  <div class="wrap inner">
+    <img src={site.book.cover} alt={`Cover of ${site.book.title}`} width="220" height="330" loading="lazy" />
+    <div class="text">
+      <p class="eyebrow">The book</p>
+      <h2>{site.book.title}</h2>
+      <p class="sub">{site.book.subtitle}.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href={site.book.amazonUrl}>Buy on Amazon</a>
+        <a class="btn btn-ghost light" href="#signup-home">Read the first chapter free</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .band { background: var(--ink); color: var(--ground); }
+  .inner { padding-top: 64px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  img { width: 220px; border-radius: 4px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+  .text { flex: 999 1 380px; display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow { color: #e0a47c; }
+  h2 { font-size: 40px; }
+  .sub { margin: 0; font-size: 18px; color: #d6ccbd; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .light { border-color: #9a8f80; color: var(--ground); }
+  .light:hover { background: var(--ground); color: var(--ink); }
+</style>

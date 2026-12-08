@@ -1,0 +1,24 @@
+---
+import { site } from '../site.config';
+interface Props { id?: string; compact?: boolean }
+const { id = 'signup', compact = false } = Astro.props;
+---
+<div class:list={['signup', { compact }]}>
+  {!compact && <h2>Get the first chapter free</h2>}
+  {!compact && <p>Join the email list and I'll send you the opening chapters of <em>{site.book.title}</em>, plus one email whenever something new is out.</p>}
+  <form action={site.newsletter.formAction} method="post" target="_blank" class="form">
+    <label for={`${id}-email`} class="sr-only">Email address</label>
+    <input id={`${id}-email`} type="email" name="email" required placeholder="Your email" autocomplete="email" />
+    <input type="hidden" name="tag" value="website" />
+    <button type="submit" class="btn">Get the free chapter</button>
+  </form>
+  <p class="fine">Unsubscribe anytime.</p>
+</div>
+<style>
+  .signup:not(.compact) { margin: 48px 0; padding: 32px; background: var(--band); border-radius: 10px; }
+  .signup h2 { font-size: 26px; margin-bottom: 8px; }
+  .signup p { margin: 0 0 16px; color: var(--muted); }
+  .form { display: flex; flex-wrap: wrap; gap: 12px; }
+  .form input[type='email'] { flex: 1 1 240px; min-height: 48px; padding: 0 16px; border: 1px solid #c9bfb1; border-radius: 6px; font: inherit; background: var(--card); }
+  .fine { margin: 10px 0 0 !important; font-size: 14px; color: var(--soft) !important; }
+</style>

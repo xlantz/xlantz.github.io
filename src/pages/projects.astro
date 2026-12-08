@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+const projects = [
+  { title: site.book.title, kind: 'Book', text: `${site.book.subtitle}. Available now on Amazon.`, href: site.book.amazonUrl, cta: 'See it on Amazon' },
+  { title: 'Math Journey', kind: 'Website', text: 'My path through math and computing, from algebra upward, worked through in public.', href: site.links.mathJourney, cta: 'Visit Math Journey' },
+  { title: 'Scripture & Biblical Languages', kind: 'Website', text: 'My scripture study and what I am learning from the original Hebrew and Greek.', href: site.links.scripture, cta: 'Visit the scripture site' },
+];
+---
+<Base title="Projects" description="Finished projects by Alex Lanterman.">
+  <section class="wrap page">
+    <h1>Projects</h1>
+    <div class="grid-3">
+      {projects.map((p) => (
+        <article class="card">
+          <p class="eyebrow">{p.kind}</p>
+          <h2>{p.title}</h2>
+          <p>{p.text}</p>
+          <a href={p.href}>{p.cta}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .page { padding-top: 32px; }
+  h1 { font-size: 48px; margin-bottom: 28px; }
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
+  .card h2 { font-size: 24px; }
+  .card p:not(.eyebrow) { margin: 0; color: var(--muted); flex: 1; }
+</style>

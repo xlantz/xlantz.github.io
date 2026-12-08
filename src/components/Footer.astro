@@ -1,0 +1,32 @@
+---
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="col">
+      <span class="head">My other projects</span>
+      <a href={site.links.mathJourney}>Math Journey</a>
+      <a href={site.links.scripture}>Scripture &amp; Biblical Languages</a>
+    </div>
+    <div class="col">
+      <span class="head">Follow</span>
+      <a href={site.links.youtube}>YouTube</a>
+      <a href={site.links.tiktok}>TikTok</a>
+      <a href={site.links.instagram}>Instagram</a>
+    </div>
+    <div class="col">
+      <span class="head">Elsewhere</span>
+      <a href={site.links.linkedin}>LinkedIn</a>
+      <a href={site.links.github}>GitHub</a>
+    </div>
+  </div>
+  <p class="wrap copy">&copy; {year} {site.name}</p>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 40px 0 24px; font-size: 15px; color: var(--muted); }
+  .cols { display: flex; flex-wrap: wrap; gap: 28px 64px; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  .head { font-weight: 600; color: var(--ink); }
+  .copy { margin-top: 28px; font-size: 13px; color: var(--soft); }
+</style>

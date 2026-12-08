@@ -1,0 +1,25 @@
+---
+import { site } from '../site.config';
+import SignupBlock from './SignupBlock.astro';
+---
+<section class="wrap hero">
+  <div class="copy">
+    <p class="eyebrow">Linguist · Author · Student of Biblical Hebrew</p>
+    <h1>How language persuades us, and how to tell when it's being used against you.</h1>
+    <p class="intro">I write and make videos about linguistics, persuasion, and the scams that run on both. I read them the way I study scripture: closely, word by word, and in the original language when I can.</p>
+    <SignupBlock id="hero" compact />
+  </div>
+  <img class="photo" src={site.photo} alt="Portrait of Alex Lanterman" width="300" height="380" />
+</section>
+<style>
+  .hero { padding-top: 48px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .copy { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 54px; line-height: 1.08; }
+  .intro { margin: 0; font-size: 19px; color: var(--muted); max-width: 580px; }
+  .photo { flex: 0 1 300px; width: 300px; height: 380px; object-fit: cover; object-position: center 20%; border-radius: 160px 160px 12px 12px; margin: 0 auto; }
+  @media (max-width: 720px) {
+    .hero { padding-top: 16px; gap: 32px; }
+    h1 { font-size: 36px; }
+    .photo { width: 240px; height: 300px; }
+  }
+</style>

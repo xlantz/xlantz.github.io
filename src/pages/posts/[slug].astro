@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import SourcesBox from '../../components/SourcesBox.astro';
+import SignupBlock from '../../components/SignupBlock.astro';
+import BookBlock from '../../components/BookBlock.astro';
+import { getPublishedPosts, formatDate, type Post } from '../../lib/posts';
+import { shelfById } from '../../data/shelves';
+
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const shelf = shelfById(post.data.shelf);
+---
+<Base title={post.data.title} description={post.data.summary}>
+  <article class="narrow post">
+    <p class="eyebrow">{post.data.shelf === 'scams' ? 'Case file · ' : ''}<a href={`/writing/${shelf.id}/`}>{shelf.title}</a></p>
+    <h1>{post.data.title}</h1>
+    <p class="date"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></p>
+    {post.data.youtubeId && <YouTube id={post.data.youtubeId} title={post.data.title} />}
+    <div class="prose"><Content /></div>
+    {post.data.sources && post.data.sources.length > 0 && <SourcesBox sources={post.data.sources} />}
+    <SignupBlock />
+    <BookBlock />
+  </article>
+</Base>
+<style>
+  .post { padding-top: 32px; }
+  .post h1 { font-size: 44px; margin: 10px 0 8px; }
+  .post .eyebrow a { color: inherit; text-decoration: none; }
+  .date { color: var(--soft); margin: 0 0 28px; font-size: 15px; }
+  @media (max-width: 720px) { .post h1 { font-size: 34px; } }
+</style>
