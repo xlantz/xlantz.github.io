@@ -1,7 +1,7 @@
 ---
 import { site } from '../site.config';
-interface Props { showWriting?: boolean }
-const { showWriting = false } = Astro.props;
+import { getPublishedPosts } from '../lib/posts';
+const showWriting = (await getPublishedPosts()).length > 0;
 const nav = [
   ...(showWriting ? [{ href: '/writing/', label: 'Writing' }] : []),
   { href: '/book/', label: 'The Book' },

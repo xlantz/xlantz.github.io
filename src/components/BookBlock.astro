@@ -1,0 +1,20 @@
+---
+import { site } from '../site.config';
+---
+<section class="book-block">
+  <img src={site.book.cover} alt={`Cover of ${site.book.title}`} width="160" height="240" loading="lazy" />
+  <div>
+    <p class="eyebrow">My book</p>
+    <h2>{site.book.title}</h2>
+    <p class="sub">{site.book.subtitle}.</p>
+    <a class="btn btn-light" href={site.book.amazonUrl}>Buy on Amazon</a>
+  </div>
+</section>
+<style>
+  .book-block { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin: 48px 0; padding: 32px; background: var(--ink); color: var(--ground); border-radius: 10px; }
+  .book-block img { width: 140px; border-radius: 3px; }
+  .book-block div { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .book-block .eyebrow { color: #e0a47c; }
+  .book-block h2 { font-size: 28px; }
+  .sub { margin: 0; color: #d6ccbd; }
+</style>

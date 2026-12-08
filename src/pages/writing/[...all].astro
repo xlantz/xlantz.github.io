@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts, getShelvesWithPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.length ? [{ params: { all: undefined } }] : [];
+}
+const posts = await getPublishedPosts();
+const shelves = await getShelvesWithPosts();
+---
+<Base title="Writing" description="Posts and videos on linguistics, persuasion and scams.">
+  <section class="wrap page">
+    <h1>Writing</h1>
+    <nav class="chips" aria-label="Shelves">
+      {shelves.map((s) => <a href={`/writing/${s.id}/`}>{s.title}</a>)}
+    </nav>
+    <div class="list">{posts.map((p) => <PostCard post={p} />)}</div>
+  </section>
+</Base>
+<style>
+  .page { padding-top: 32px; }
+  .page h1 { font-size: 48px; margin-bottom: 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: 15px; }
+  .list { border-bottom: 1px solid var(--rule); }
+</style>
