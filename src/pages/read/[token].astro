@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../site.config';
+import { Content as Introduction } from '../../chapter/introduction.md';
+import { Content as Myths } from '../../chapter/myths.md';
+import '../../styles/reader.css';
+
+export function getStaticPaths() {
+  const token = site.newsletter.freeChapterPath.split('/').filter(Boolean)[1];
+  return [{ params: { token } }];
+}
+---
+<Base title={`Free chapter: ${site.book.title}`} noindex>
+  <p class="print-note">This free chapter is for reading on the site. Get the full book: {site.book.amazonUrl}</p>
+  <article class="narrow reader-article">
+    <p class="eyebrow">Free chapter</p>
+    <h1>{site.book.title}</h1>
+    <p class="thanks">Thanks for subscribing. Here are the Introduction and the first big chapter, free.</p>
+
+    <h2>Introduction</h2>
+    <div class="prose"><Introduction /></div>
+    <aside class="buy">Enjoying it? <a class="btn" href={site.book.amazonUrl}>Buy on Amazon</a></aside>
+
+    <h2>Common Myths and Misconceptions</h2>
+    <div class="prose"><Myths /></div>
+    <aside class="buy">Ready for the tools that come next? <a class="btn" href={site.book.amazonUrl}>Buy on Amazon</a></aside>
+  </article>
+  <script>import '../../scripts/reader-guard.ts';</script>
+</Base>
+<style>
+  .reader-article { padding-top: 32px; }
+  h1 { font-size: 42px; margin: 8px 0 12px; }
+  h2 { font-size: 34px; margin: 48px 0 16px; }
+  .thanks { color: var(--muted); }
+  .buy { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 32px 0; padding: 24px; background: var(--band); border-radius: 10px; font-weight: 500; }
+</style>

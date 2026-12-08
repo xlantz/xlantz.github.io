@@ -20,6 +20,6 @@ export const site = {
   photo: '/images/alex-lanterman.jpg',
   newsletter: {
     formAction: 'https://buttondown.com/api/emails/embed-subscribe/xlantz',
-    freeChapterPath: '/read/PLACEHOLDER/',
+    freeChapterPath: '/read/ddb03ff552efe741/',
   },
 } as const;
