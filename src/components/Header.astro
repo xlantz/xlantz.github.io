@@ -1,0 +1,25 @@
+---
+import { site } from '../site.config';
+interface Props { showWriting?: boolean }
+const { showWriting = false } = Astro.props;
+const nav = [
+  ...(showWriting ? [{ href: '/writing/', label: 'Writing' }] : []),
+  { href: '/book/', label: 'The Book' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+];
+---
+<header class="wrap site-header">
+  <a href="/" class="brand">{site.name}</a>
+  <nav aria-label="Main">
+    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+  </nav>
+</header>
+<style>
+  .site-header { padding-top: 24px; padding-bottom: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+  .brand { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+  nav a { color: var(--ink); text-decoration: none; padding: 8px 0; }
+  nav a:hover { color: var(--accent); }
+</style>
