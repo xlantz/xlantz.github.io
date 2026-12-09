@@ -4,9 +4,13 @@ import { SHELVES, type Shelf } from '../data/shelves';
 export type Post = CollectionEntry<'posts'> | CollectionEntry<'fixturePosts'>;
 
 export async function getPublishedPosts(): Promise<Post[]> {
-  const real: Post[] = await getCollection('posts');
-  const extra: Post[] = process.env.SITE_FIXTURES ? await getCollection('fixturePosts') : [];
-  return [...real, ...extra]
+  // Test modes: SITE_FIXTURES=1 builds with only the fixture posts,
+  // SITE_NO_POSTS=1 builds with none (to check the empty state).
+  if (process.env.SITE_NO_POSTS) return [];
+  const all: Post[] = process.env.SITE_FIXTURES
+    ? await getCollection('fixturePosts')
+    : await getCollection('posts');
+  return all
     .filter((p) => !p.data.draft)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }

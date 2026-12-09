@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { read, fixtures } from './helpers.mjs';
+import { read, fixtures, noPosts } from './helpers.mjs';
 
 const html = () => read('index.html');
 
@@ -34,7 +34,7 @@ if (fixtures) {
     assert.ok(h.includes('/writing/scams/') && h.includes('/writing/language/'));
     assert.ok(!h.includes('/writing/persuasion/') && !h.includes('/writing/money-belief/'));
   });
-} else {
+} else if (noPosts) {
   test('no shelves or latest list without posts', () => {
     const h = html();
     assert.doesNotMatch(h, /Start with a shelf/);
