@@ -29,7 +29,7 @@ test('nothing unfinished is promised', () => {
 if (fixtures) {
   test('populated shelves and latest posts show', () => {
     const h = html();
-    assert.match(h, /Start with a shelf/);
+    assert.match(h, /Pick a topic/);
     assert.match(h, /Latest/);
     assert.ok(h.includes('/writing/scams/') && h.includes('/writing/language/'));
     assert.ok(!h.includes('/writing/persuasion/') && !h.includes('/writing/money-belief/'));
@@ -37,7 +37,7 @@ if (fixtures) {
 } else if (noPosts) {
   test('no shelves or latest list without posts', () => {
     const h = html();
-    assert.doesNotMatch(h, /Start with a shelf/);
+    assert.doesNotMatch(h, /Pick a topic/);
     assert.doesNotMatch(h, />Latest</);
   });
 }
