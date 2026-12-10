@@ -63,3 +63,12 @@ if (!fixtures && !noPosts) {
     assert.match(read('index.html'), /href="\/writing\/"/);
   });
 }
+
+if (!fixtures && !noPosts) {
+  test('the Cultish chapter 4 post is published with its sources', () => {
+    const h = read('posts/cultish-chapter-4/index.html');
+    assert.match(h, /What I learned/);
+    assert.match(h, /How it applies to you/);
+    assert.ok(h.includes('https://www.justice.gov/publications/waco/wacotocpg.htm'));
+  });
+}
