@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { read, exists, allFiles, fixtures } from './helpers.mjs';
+import { read, exists, allFiles, fixtures, noPosts } from './helpers.mjs';
 
 if (fixtures) {
   test('published posts get pages', () => {
@@ -49,9 +49,17 @@ if (fixtures) {
   test('header shows Writing when posts exist', () => {
     assert.match(read('index.html'), /href="\/writing\/"/);
   });
-} else {
+} else if (noPosts) {
   test('with no posts there is no Writing section', () => {
     assert.ok(!exists('writing/index.html'));
     assert.doesNotMatch(read('index.html'), /href="\/writing\/"/);
+  });
+}
+
+if (!fixtures && !noPosts) {
+  test('the Cultish reading post is published on the persuasion shelf', () => {
+    assert.ok(exists('posts/reading-cultish-part-1/index.html'));
+    assert.match(read('writing/persuasion/index.html'), /Cultish/);
+    assert.match(read('index.html'), /href="\/writing\/"/);
   });
 }

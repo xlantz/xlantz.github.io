@@ -5,4 +5,4 @@ Alex Lanterman's personal website, built with [Astro](https://astro.build) and d
 - Publishing a post: see [POSTING.md](POSTING.md).
 - Settings (links, book, newsletter): `src/site.config.ts`.
 - Local development: `npm install`, then `npm run dev`.
-- Tests: `npm test` (launch state) and `SITE_FIXTURES=1 npm test` (with sample posts).
+- Tests: `npm test` (the real site), `SITE_FIXTURES=1 npm test` (sample posts only) and `SITE_NO_POSTS=1 npm test` (empty state, no posts).

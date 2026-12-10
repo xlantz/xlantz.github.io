@@ -8,11 +8,16 @@ test('each page exists with its heading', () => {
   }
 });
 
-test('projects lists only finished work', () => {
+test('projects lists finished work, then in-progress work clearly marked', () => {
   const h = read('projects/index.html');
   for (const s of ['https://www.amazon.com/dp/B0HRNVH5RV', 'https://xlantz.github.io/math-journey/', 'https://xlantz.github.io/scripture-and-languages/'])
     assert.ok(h.includes(s), s);
-  assert.doesNotMatch(h, /Kind Influence|Anatomy of a Scam|in progress|coming soon/i);
+  const [finished, works] = h.split('In the works');
+  assert.ok(works, 'has an In the works section');
+  assert.doesNotMatch(finished, /Anatomy of a Scam|in progress/i);
+  for (const t of ['Anatomy of a Scam', 'Persuasion &amp; Propaganda', 'scam channel']) assert.ok(works.includes(t), t);
+  assert.equal((works.match(/>In progress</g) || []).length, 3);
+  assert.doesNotMatch(h, /Kind Influence|coming soon|claude\.ai/i);
 });
 
 test('work page tells the automation story without internals', () => {

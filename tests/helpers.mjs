@@ -7,6 +7,7 @@ export const read = (p) => readFileSync(join(DIST, p), 'utf8');
 export const exists = (p) => existsSync(join(DIST, p));
 export const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 export const fixtures = !!process.env.SITE_FIXTURES;
+export const noPosts = !!process.env.SITE_NO_POSTS;
 
 /** Every text file in dist, as [relativePath, contents]. */
 export function allFiles(dir = DIST, base = '') {
