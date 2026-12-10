@@ -12,6 +12,8 @@ sources:
     url: "https://news.harvard.edu/gazette/story/2015/11/religion-is-changing-not-dying/"
   - label: "U.S. Attorney's Office, Eastern District of New York, NXIVM sentencing (2020)"
     url: "https://www.justice.gov/usao-edny/pr/nxivm-leader-keith-raniere-sentenced-120-years-prison-racketeering-and-sex-trafficking"
+series: cultish
+part: 3
 startHere: false
 draft: false
 ---

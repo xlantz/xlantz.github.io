@@ -76,8 +76,11 @@ if (!fixtures && !noPosts) {
 }
 
 if (!fixtures && !noPosts) {
-  test('same-day posts list the later chapter first', () => {
-    const h = read('writing/persuasion/index.html');
-    assert.ok(h.indexOf('cultish-chapter-4') < h.indexOf('cultish-chapter-3'));
+  test('a series lists in reading order', () => {
+    for (const page of ['writing/persuasion/index.html', 'writing/index.html']) {
+      const h = read(page);
+      const i12 = h.indexOf('cultish-chapters-1-2'), i3 = h.indexOf('cultish-chapter-3'), i4 = h.indexOf('cultish-chapter-4');
+      assert.ok(i12 > -1 && i12 < i3 && i3 < i4, page);
+    }
   });
 }

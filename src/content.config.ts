@@ -9,6 +9,9 @@ const schema = z.object({
   summary: z.string(),
   youtubeId: z.string().optional(),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
+  // Optional: posts sharing a series name list together in part order.
+  series: z.string().optional(),
+  part: z.number().optional(),
   startHere: z.boolean().default(false),
   draft: z.boolean().default(false),
 });

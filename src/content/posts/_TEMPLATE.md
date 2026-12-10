@@ -12,6 +12,10 @@ summary: "One or two sentences that show up in lists and search results."
 # sources:
 #   - label: "SEC complaint, SEC v. Example (2024)"
 #     url: "https://www.sec.gov/..."
+# Optional: for a multi-part series (like book chapters), give every post
+# the same series name and a part number; they list together in part order.
+# series: cultish
+# part: 1
 # Optional: show this post on the Start here page (up to 5)
 startHere: false
 # Leave true while writing. Set to false to publish.
