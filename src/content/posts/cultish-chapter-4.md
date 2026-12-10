@@ -10,6 +10,8 @@ sources:
     url: "https://open.bu.edu/bitstream/handle/2144/14/ReportOnBranchDavidians.html"
   - label: "U.S. Department of Justice, Report to the Deputy Attorney General on the Events at Waco, Texas (1993)"
     url: "https://www.justice.gov/publications/waco/wacotocpg.htm"
+series: cultish
+part: 4
 startHere: false
 draft: false
 ---

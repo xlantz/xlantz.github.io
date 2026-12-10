@@ -8,6 +8,8 @@ sources:
     url: "https://archives.fbi.gov/archives/news/stories/2007/november/jonestown_111607"
   - label: "Federal Trade Commission, Herbalife settlement announcement (2016)"
     url: "https://www.ftc.gov/node/54733"
+series: cultish
+part: 1
 startHere: false
 draft: false
 ---
