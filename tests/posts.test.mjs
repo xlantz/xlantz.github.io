@@ -57,9 +57,20 @@ if (fixtures) {
 }
 
 if (!fixtures && !noPosts) {
-  test('the Cultish reading post is published on the persuasion shelf', () => {
-    assert.ok(exists('posts/reading-cultish-part-1/index.html'));
+  test('the Cultish chapter posts are published on the persuasion shelf', () => {
+    for (const slug of ['cultish-chapters-1-2', 'cultish-chapter-3', 'cultish-chapter-4'])
+      assert.ok(exists(`posts/${slug}/index.html`), slug);
     assert.match(read('writing/persuasion/index.html'), /Cultish/);
+    assert.match(read('posts/reading-cultish-part-1/index.html'), /cultish-chapters-1-2/);
     assert.match(read('index.html'), /href="\/writing\/"/);
+  });
+}
+
+if (!fixtures && !noPosts) {
+  test('the Cultish chapter 4 post is published with its sources', () => {
+    const h = read('posts/cultish-chapter-4/index.html');
+    assert.match(h, /What I learned/);
+    assert.match(h, /How it applies to you/);
+    assert.ok(h.includes('https://www.justice.gov/publications/waco/wacotocpg.htm'));
   });
 }
