@@ -74,3 +74,10 @@ if (!fixtures && !noPosts) {
     assert.ok(h.includes('https://www.justice.gov/publications/waco/wacotocpg.htm'));
   });
 }
+
+if (!fixtures && !noPosts) {
+  test('same-day posts list the later chapter first', () => {
+    const h = read('writing/persuasion/index.html');
+    assert.ok(h.indexOf('cultish-chapter-4') < h.indexOf('cultish-chapter-3'));
+  });
+}
