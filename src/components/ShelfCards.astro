@@ -5,7 +5,7 @@ const { shelves } = Astro.props;
 const cols = Math.min(shelves.length, 4);
 ---
 <section class="wrap shelves">
-  <h2>Start with a shelf</h2>
+  <h2>Pick a topic</h2>
   <div class={`grid-${Math.max(cols, 2)}`}>
     {shelves.map((s) => (
       <a class="card" href={`/writing/${s.id}/`}>
