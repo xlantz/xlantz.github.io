@@ -30,7 +30,7 @@ Being American adds to this. We live in a free-for-all compared to much of the w
 
 ## How it applies to you
 
-**The need is real, and it's big.** In 2023, U.S. Surgeon General Vivek Murthy issued an advisory calling loneliness an epidemic. About half of American adults say they've experienced loneliness. According to the advisory, loneliness raises the risk of premature death by nearly 30 percent, with health risks comparable to smoking up to 15 cigarettes a day. Wanting a group isn't a weakness. It's a basic human need.
+**The need is real, and it's big.** In 2023, U.S. Surgeon General Vivek Murthy issued an advisory calling loneliness an epidemic. About half of American adults say they've experienced loneliness. According to the advisory, loneliness and social isolation raise the risk of premature death by 26 and 29 percent, and lacking social connection can raise that risk as much as smoking up to 15 cigarettes a day. Wanting a group isn't a weakness. It's a basic human need.
 
 **People are building new "congregations."** In 2015, Harvard Divinity School students Angie Thurston and Casper ter Kuile released *How We Gather*, a study of groups where young adults find community, including CrossFit. They found these groups mirror functions religious communities have traditionally served: community, personal transformation, purpose and accountability. Most of these groups are healthy. But they show how strong the search for belonging and purpose is.
 
