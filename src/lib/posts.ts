@@ -12,7 +12,7 @@ export async function getPublishedPosts(): Promise<Post[]> {
     : await getCollection('posts');
   return all
     .filter((p) => !p.data.draft)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || b.id.localeCompare(a.id));
 }
 
 export async function getShelvesWithPosts(): Promise<Shelf[]> {
