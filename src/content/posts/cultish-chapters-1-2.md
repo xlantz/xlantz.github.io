@@ -28,9 +28,9 @@ draft: false
 
 ## How it applies to you
 
-**Both ends of the spectrum are real.** On November 18, 1978, more than 900 members of the Peoples Temple died at Jonestown, the settlement Jim Jones built in the jungle of Guyana, more than 200 of them children, according to the FBI. That same day, Jones's followers killed Congressman Leo Ryan, who had flown down to look into reports of abuse. That is the extreme the word "cult" brings to mind. A CrossFit gym with its own slang and a devoted community sits at the far other end. Seeing that the same word covers both is the first step to judging a group by what it does rather than how it sounds.
+**Both ends of the spectrum are real.** On November 18, 1978, more than 900 members of the Peoples Temple died at Jonestown, the settlement Jim Jones built in the jungle of Guyana, more than 200 of them children, according to the FBI. Earlier that afternoon, Temple gunmen killed Congressman Leo Ryan and several others at a nearby airstrip. Ryan had flown to Guyana to find out what was happening to the people living there. That is the extreme the word "cult" brings to mind. A CrossFit gym with its own slang and a devoted community sits at the far other end. Seeing that the same word covers both is the first step to judging a group by what it does rather than how it sounds.
 
-**Deception usually starts with what's left out.** In 2016, Herbalife agreed to pay $200 million to settle Federal Trade Commission charges. The FTC said the company pitched its business as a way to quit your job and "make the big bucks," while half of its "Sales Leaders" earned on average less than $5 a month from product sales. The headline promise wasn't the whole lie. The damage came from what wasn't said: how little most people actually made.
+**Deception usually starts with what's left out.** In 2016, Herbalife agreed to pay $200 million back to people the Federal Trade Commission said were taken in by misleading moneymaking claims. The FTC said the company pitched its business as a way to quit your job and "make the big bucks," while half of its "Sales Leaders" earned on average less than $5 a month from product sales. The headline promise wasn't the whole lie. The damage came from what wasn't said: how little most people actually made.
 
 Here's how to use this:
 

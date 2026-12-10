@@ -30,11 +30,11 @@ Being American adds to this. We live in a free-for-all compared to much of the w
 
 ## How it applies to you
 
-**The need is real, and it's big.** In 2023, U.S. Surgeon General Vivek Murthy issued an advisory calling loneliness an epidemic. About half of American adults report feeling lonely, and the report found that a lack of connection raises the risk of early death by nearly 30 percent, comparable to smoking up to 15 cigarettes a day. Wanting a group isn't a weakness. It's a basic human need.
+**The need is real, and it's big.** In 2023, U.S. Surgeon General Vivek Murthy issued an advisory calling loneliness an epidemic. About half of American adults say they've experienced loneliness. According to the advisory, loneliness raises the risk of premature death by nearly 30 percent, with health risks comparable to smoking up to 15 cigarettes a day. Wanting a group isn't a weakness. It's a basic human need.
 
-**People are building new "congregations."** In 2015, Harvard Divinity School students Angie Thurston and Casper ter Kuile published *How We Gather*, a study of groups where young adults find community. They found that places like CrossFit were doing much of what religious communities have traditionally done: building community, helping people change, and holding members accountable. Most of these groups are healthy. But they show how strong the search for belonging and purpose is.
+**People are building new "congregations."** In 2015, Harvard Divinity School students Angie Thurston and Casper ter Kuile released *How We Gather*, a study of groups where young adults find community, including CrossFit. They found these groups mirror functions religious communities have traditionally served: community, personal transformation, purpose and accountability. Most of these groups are healthy. But they show how strong the search for belonging and purpose is.
 
-**And bad actors know it.** Keith Raniere founded NXIVM, which federal prosecutors called a "purported self-help organization." Inside it, a secret group recruited women "under the false pretense of joining a women-only mentorship group." In 2019 a jury convicted Raniere of racketeering, sex trafficking and other crimes, and in 2020 he was sentenced to 120 years in prison. People came looking for growth and guidance. That's what made them targets.
+**And bad actors know it.** Keith Raniere founded NXIVM, one of what federal prosecutors called "purported self-help organizations." In late 2015 he created DOS, "a secret organization in which women were recruited under the false pretense of joining a women-only mentorship group." In 2019 a jury convicted Raniere of racketeering, sex trafficking and other crimes, and in 2020 he was sentenced to 120 years in prison. People came looking for growth and guidance. That's what made them targets.
 
 Here's how to protect yourself:
 
