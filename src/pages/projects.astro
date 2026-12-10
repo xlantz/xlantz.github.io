@@ -3,13 +3,11 @@ import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
 const projects = [
   { title: site.book.title, kind: 'Book', text: `${site.book.subtitle}. Available now on Amazon.`, href: site.book.amazonUrl, cta: 'See it on Amazon' },
-  { title: 'Math Journey', kind: 'Website', text: 'My path through math and computing, from algebra upward, worked through in public.', href: site.links.mathJourney, cta: 'Visit Math Journey' },
-  { title: 'Scripture & Biblical Languages', kind: 'Website', text: 'My scripture study and what I am learning from the original Hebrew and Greek.', href: site.links.scripture, cta: 'Visit the scripture site' },
 ];
 const inProgress = [
-  { title: 'Anatomy of a Scam', kind: 'Course', text: 'A course that teaches accounting and finance through real frauds, from Ponzi schemes to crypto collapses. Each unit ends in a case-file video built from court filings and SEC complaints.' },
-  { title: 'Persuasion & Propaganda', kind: 'Course', text: 'How influence, propaganda and rhetoric work, from the psychology of the mind to markets, groups and power, and where the ethical line sits.' },
-  { title: 'A scam channel', kind: 'YouTube', text: 'Scams investigated like mysteries, using primary sources and the numbers behind them, with a post here for every video.' },
+  { title: 'Math Journey', kind: 'Website', text: 'My path through math and computing, from algebra upward, worked through in public.', href: site.links.mathJourney, cta: 'Visit Math Journey' },
+  { title: 'Biblical Hebrew & Scripture Study', kind: 'Website', text: 'My scripture study and what I am learning from the original Hebrew and Greek.', href: site.links.scripture, cta: 'Visit the scripture site' },
+  { title: 'Linguistics, Persuasion & Scams', kind: 'YouTube', text: 'How language persuades us and how scams use it, investigated with primary sources and the numbers behind them. Every video gets a post here.', href: site.links.youtube, cta: 'Visit the YouTube channel' },
 ];
 ---
 <Base title="Projects" description="Projects by Alex Lanterman, finished and in the works.">
@@ -34,6 +32,7 @@ const inProgress = [
           <h3>{p.title}</h3>
           <p>{p.text}</p>
           <span class="tag">In progress</span>
+          <a href={p.href}>{p.cta}</a>
         </article>
       ))}
     </div>
