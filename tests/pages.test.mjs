@@ -8,16 +8,16 @@ test('each page exists with its heading', () => {
   }
 });
 
-test('projects lists finished work, then in-progress work clearly marked', () => {
+test('projects lists the book as finished and three ongoing projects as in progress', () => {
   const h = read('projects/index.html');
-  for (const s of ['https://www.amazon.com/dp/B0HRNVH5RV', 'https://xlantz.github.io/math-journey/', 'https://xlantz.github.io/scripture-and-languages/'])
-    assert.ok(h.includes(s), s);
   const [finished, works] = h.split('In the works');
   assert.ok(works, 'has an In the works section');
-  assert.doesNotMatch(finished, /Anatomy of a Scam|in progress/i);
-  for (const t of ['Anatomy of a Scam', 'Persuasion &amp; Propaganda', 'scam channel']) assert.ok(works.includes(t), t);
+  assert.ok(finished.includes('https://www.amazon.com/dp/B0HRNVH5RV'));
+  assert.doesNotMatch(finished, /math-journey|scripture-and-languages|in progress/i);
+  for (const s of ['https://xlantz.github.io/math-journey/', 'https://xlantz.github.io/scripture-and-languages/', 'https://www.youtube.com/@xlantzA', 'Biblical Hebrew &amp; Scripture Study', 'Linguistics, Persuasion &amp; Scams'])
+    assert.ok(works.includes(s), s);
   assert.equal((works.match(/>In progress</g) || []).length, 3);
-  assert.doesNotMatch(h, /Kind Influence|coming soon|claude\.ai/i);
+  assert.doesNotMatch(h, /Anatomy of a Scam|Persuasion &amp; Propaganda|Kind Influence|coming soon|claude\.ai/i);
 });
 
 test('work page tells the automation story without internals', () => {
