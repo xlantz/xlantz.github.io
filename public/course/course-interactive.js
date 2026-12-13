@@ -63,6 +63,22 @@
         var j = h % (i + 1), t = q.opts[i]; q.opts[i] = q.opts[j]; q.opts[j] = t;
       }
     });
+    // Then spread the right answers: within one quiz each position gets a turn,
+    // in an order seeded by the first question, so no slot is a safe guess.
+    if (qs.length) {
+      var n = qs[0].opts.length, slots = [], g = 2166136261;
+      for (var c2 = 0; c2 < qs[0].q.length; c2++) { g ^= qs[0].q.charCodeAt(c2); g = Math.imul(g, 16777619) >>> 0; }
+      for (var k = 0; k < n; k++) slots.push(k);
+      for (var k2 = n - 1; k2 > 0; k2--) {
+        g = Math.imul(g ^ (g >>> 16), 2654435761) >>> 0; g = (g ^ (g >>> 13)) >>> 0;
+        var r = g % (k2 + 1), tt = slots[k2]; slots[k2] = slots[r]; slots[r] = tt;
+      }
+      qs.forEach(function (q, qi) {
+        var want = slots[qi % n] % q.opts.length, have = -1;
+        q.opts.forEach(function (o, oi) { if (o.ok && have < 0) have = oi; });
+        if (have >= 0 && have !== want) { var sw = q.opts[want]; q.opts[want] = q.opts[have]; q.opts[have] = sw; }
+      });
+    }
     var answered = 0, right = 0;
     var box = document.createElement('div');
     box.className = 'cx-quiz';
