@@ -57,30 +57,14 @@ if (fixtures) {
 }
 
 if (!fixtures && !noPosts) {
-  test('the Cultish chapter posts are published on the persuasion shelf', () => {
-    for (const slug of ['cultish-chapters-1-2', 'cultish-chapter-3', 'cultish-chapter-4'])
-      assert.ok(exists(`posts/${slug}/index.html`), slug);
-    assert.match(read('writing/persuasion/index.html'), /Cultish/);
-    assert.match(read('posts/reading-cultish-part-1/index.html'), /cultish-chapters-1-2/);
+  test('the cult article replaces the Cultish chapter posts', () => {
+    assert.ok(exists('posts/the-word-cult/index.html'));
+    for (const slug of ['cultish-chapters-1-2', 'cultish-chapter-3', 'cultish-chapter-4', 'reading-cultish-part-1'])
+      assert.match(read(`posts/${slug}/index.html`), /the-word-cult/, slug);
+    const h = read('posts/the-word-cult/index.html');
+    assert.match(h, /Jason Scott/);
+    assert.match(h, /What to do if you spot the signs/);
+    assert.match(read('writing/persuasion/index.html'), /the-word-cult/);
     assert.match(read('index.html'), /href="\/writing\/"/);
-  });
-}
-
-if (!fixtures && !noPosts) {
-  test('the Cultish chapter 4 post is published with its sources', () => {
-    const h = read('posts/cultish-chapter-4/index.html');
-    assert.match(h, /What I learned/);
-    assert.match(h, /How it applies to you/);
-    assert.ok(h.includes('https://www.justice.gov/publications/waco/wacotocpg.htm'));
-  });
-}
-
-if (!fixtures && !noPosts) {
-  test('a series lists in reading order', () => {
-    for (const page of ['writing/persuasion/index.html', 'writing/index.html']) {
-      const h = read(page);
-      const i12 = h.indexOf('cultish-chapters-1-2'), i3 = h.indexOf('cultish-chapter-3'), i4 = h.indexOf('cultish-chapter-4');
-      assert.ok(i12 > -1 && i12 < i3 && i3 < i4, page);
-    }
   });
 }
