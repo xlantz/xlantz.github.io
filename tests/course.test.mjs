@@ -94,3 +94,13 @@ test('progress: lessons can be marked complete, and the course page tracks only 
   assert.doesNotMatch(c, /data-done-mark="2\.1"/, 'no marks for lessons without a page');
   assert.match(c, /course-interactive\.js/);
 });
+
+test('reading list: every cited work in one place, linked from the course page', () => {
+  assert.ok(exists('course/reading/index.html'));
+  const r = read('course/reading/index.html');
+  assert.match(r, /<h1[^>]*>Reading list<\/h1>/);
+  for (const t of ['The Uses of Argument', 'Influence: The Psychology of Persuasion', 'The Making of a Moonie', 'Tools and where to report']) assert.ok(r.includes(t), t);
+  assert.match(r, /href="\/course\/the-influence-map\/"/, 'free lessons are linked');
+  assert.doesNotMatch(r, /href="\/course\/[^"]*two-routes/, 'paid lessons are not linked');
+  assert.match(read('course/index.html'), /href="\/course\/reading\/"/);
+});

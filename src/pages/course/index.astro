@@ -33,6 +33,7 @@ const freeHrefs = pages.map((p) => `/course/${p.id}/`);
       <div class="tier-actions">
         {firstLesson && <a class="btn btn-ghost" href={`/course/${firstLesson.id}/`}>Read lesson 1</a>}
         <a class="btn btn-ghost" href="/course/workbook/">See the workbook</a>
+        <a class="btn btn-ghost" href="/course/reading/">Reading list</a>
       </div>
     </article>
     <article class="tier paid">
@@ -47,6 +48,7 @@ const freeHrefs = pages.map((p) => `/course/${p.id}/`);
 
   <section class="wrap syllabus" id="syllabus">
     <h2>Syllabus</h2>
+    <p class="rl-link"><a href="/course/reading/">See the reading list</a>: every book, study and report the course cites.</p>
     {modules.map((m) => (
       <div class="module">
         <h3><span class="num">Module {m.number}</span> {m.title}</h3>

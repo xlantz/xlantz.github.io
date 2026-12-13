@@ -136,7 +136,7 @@ export const tiers = {
       'Quick checks, diagrams and "apply it now" tasks in every free lesson',
       'Practice reps with answer keys for every free lesson',
       'Printable workbook pages for the free lessons',
-      'The full syllabus',
+      'The full syllabus and reading list',
     ],
   },
   paid: {
