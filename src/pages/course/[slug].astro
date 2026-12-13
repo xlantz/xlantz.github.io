@@ -28,6 +28,7 @@ const checkout = site.course.checkoutUrl as string;
     <nav class="after" aria-label="Course">
       {next && <a class="btn" href={`/course/${next.id}/`}>Next free lesson: {next.data.title}</a>}
       <a class="btn btn-ghost" href="/course/#syllabus">See the full syllabus</a>
+      <a class="btn btn-ghost" href={`/course/workbook/#wb-${lesson.id.replace('.', '-')}`}>Workbook</a>
     </nav>
     <aside class="more">
       <h2>Want the rest?</h2>

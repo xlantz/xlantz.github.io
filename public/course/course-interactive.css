@@ -146,3 +146,36 @@ button.cx-opt:focus-visible, .cx-chunk:focus-visible, .cx-person:focus-visible, 
   .cx-quiz, .cx-spot, .cx-widget, .cx-fig { padding: 16px; }
 }
 @media (forced-colors: active) { .cx-bar-track i, .cx-split i { forced-color-adjust: none; background: CanvasText; } }
+
+/* Workbook */
+.cx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wb-link { margin: -8px 0 22px; font-size: 15px; }
+.wb-link a { font-weight: 600; text-decoration: none; }
+.wb-link a:hover { text-decoration: underline; }
+.wb-top { margin: 0 0 18px; }
+.wb .wb-module h2 { margin-top: 48px; padding-top: 12px; border-top: 3px solid var(--accent); }
+.wb .wb-lesson h3 { margin-top: 30px; }
+.wb .wb-back { margin: 0 0 14px; font-size: 14px; }
+.wb .wb-note { padding: 14px 18px; background: var(--band); border-radius: 8px; }
+.wb .wb-item { margin: 0 0 22px; padding: 18px 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; scroll-margin-top: 20px; }
+.wb .wb-item h4 { margin: 0 0 10px; font-size: 18px; font-family: var(--serif, Georgia, serif); }
+.wb .wb-item.wb-field { border: 2px solid var(--accent); }
+.wb .wb-item.wb-target { outline: 3px solid var(--rust); outline-offset: 3px; }
+.wb .wb-item > :last-child { margin-bottom: 0; }
+.wb-space textarea { width: 100%; min-height: 6em; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; font: inherit; font-size: 16px; line-height: 2em; color: var(--ink); resize: vertical;
+  background: var(--ground, transparent) repeating-linear-gradient(transparent, transparent calc(2em - 1px), var(--rule) calc(2em - 1px), var(--rule) 2em); background-attachment: local; }
+.wb-print { display: none; }
+@media print {
+  .wb .wb-item { background: none; border: 1px solid #999; padding: 12px 14px; margin-bottom: 14px; }
+  .wb .wb-item.wb-a { break-inside: avoid; }
+  .wb .wb-item h4 { break-after: avoid; }
+  .wb .wb-module { break-before: page; }
+  .wb .wb-module:first-of-type { break-before: auto; }
+  .wb-space textarea { display: none; }
+  .wb-print { display: block; }
+  .wb-typed { white-space: pre-wrap; line-height: 1.8em; }
+  .wb-typed:empty { display: none; }
+  .wb-ln { height: 1.8em; border-bottom: 1px solid #999; break-inside: avoid; }
+  .wb-link, .wb-back, .wb-top { display: none !important; }
+  .cx, .apply { break-inside: avoid; }
+}

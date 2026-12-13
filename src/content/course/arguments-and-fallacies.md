@@ -6,6 +6,8 @@ summary: 'The Toulmin model for mapping any argument, stasis questions for findi
 
 Most arguments you meet aren't neat syllogisms. They're ads, posts, sales calls and sermons, with half the reasoning left unsaid. This lesson gives you two tools for laying them out, then a short field guide to the fallacies that do the most damage.
 
+<p class="wb-link wb-top"><a href="/course/workbook/#wb-1-3">✎ This lesson's workbook pages (7)</a></p>
+
 ## 1. The Toulmin model
 
 In *The Uses of Argument* (1958), the philosopher Stephen Toulmin argued that real arguments have six parts, not the two premises of formal logic.
@@ -39,6 +41,10 @@ caption: Most ads show you only the first and last boxes. Write out the warrant 
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-1-3-a1">✎ Write your answer in the workbook</a></p>
+
+
+
 ## 2. Stasis: where is the disagreement?
 
 Roman teachers of rhetoric, building on the Greek rhetorician Hermagoras, taught students to find the *stasis*, the point where a dispute really stands. There are four.
@@ -65,6 +71,10 @@ caption: When someone is losing on fact, watch for a jump to quality ("you're so
 **Apply it now (5 minutes).** Find a heated comment thread or a family argument you've had recently. For each side, name its stasis: fact, definition, quality or procedure. Were they even arguing about the same thing?
 
 </div>
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-3-a2">✎ Write your answer in the workbook</a></p>
+
+
 
 ## 3. Fallacies that do the most damage
 
@@ -102,6 +112,10 @@ note: A made-up post built on common recruiting patterns. The last line also add
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-1-3-a3">✎ Write your answer in the workbook</a></p>
+
+
+
 <div class="cx" data-kind="quiz"><pre class="cx-src">? An ad says "Contains 1,000 mg of vitamin C, so it will boost your immunity." Where is the weak point?
 - The data :: The data (1,000 mg) is probably true.
 + The warrant :: The unstated step, "more vitamin C means fewer illnesses," is the part the research doesn't back.
@@ -122,6 +136,10 @@ note: A made-up post built on common recruiting patterns. The last line also add
 Map this ad onto Toulmin's six parts. Mark anything missing.
 
 > "Most millionaires own real estate. Our course has taught 12,000 students to buy their first rental property. Your financial freedom starts here."
+
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-3-r1">✎ Write your answer in the workbook</a></p>
 
 <details>
 <summary>Answer key: Rep 1</summary>
@@ -147,6 +165,10 @@ For each exchange, name each speaker's stasis and say whether they're actually d
 2. A: "That's a cult." B: "We're a registered nonprofit with a board."
 3. A: "You promised 20% returns in writing." B: "Let's not get caught up in paperwork."
 
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-3-r2">✎ Write your answer in the workbook</a></p>
+
 <details>
 <summary>Answer key: Rep 2</summary>
 
@@ -164,6 +186,10 @@ Name the fallacy in each line. Then say whether the underlying shortcut is ever 
 2. "My cousin tried the diet and lost 20 pounds."
 3. "You're either with us or you're with the people trying to destroy this country."
 4. "You've come this far in the program. Quitting now means it was all for nothing."
+
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-3-r3">✎ Write your answer in the workbook</a></p>
 
 <details>
 <summary>Answer key: Rep 3</summary>
@@ -198,6 +224,10 @@ Every day for a week, save one persuasive message you actually received: an ad, 
 At the end of the week, look across your seven notes. Which tactic showed up most? Which message was the most honest? Keep these notes: the capstone in Lesson 8.5 builds on this habit.
 
 </div>
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-3-field">✎ Open this field task in the workbook</a></p>
+
+
 
 ## Sources
 

@@ -4,6 +4,8 @@ title: 'The con, step by step'
 summary: 'The stages of a confidence game, from choosing the target to the small payout that convinces them to the fix that keeps them quiet, traced through a modern investment scam.'
 ---
 
+<p class="wb-link wb-top"><a href="/course/workbook/#wb-6-1">✎ This lesson's workbook pages (6)</a></p>
+
 ## 1. Where "con man" comes from
 
 In 1849 New York newspapers reported on a well-dressed man named William Thompson who would approach strangers, chat as if they were old acquaintances, then ask whether they had enough **confidence** in him to lend him their watch until tomorrow. Some did. He walked off with the watches. The papers called him the "Confidence Man," and the name stuck.
@@ -47,6 +49,10 @@ caption: Stage names as used by Maria Konnikova in The Confidence Game (2016), d
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-6-1-a1">✎ Write your answer in the workbook</a></p>
+
+
+
 ## 3. Why each stage works
 
 You've met the psychology in earlier lessons. The con strings it together.
@@ -74,6 +80,10 @@ note: A made-up chat built on the pattern the FBI and FTC describe for relations
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-6-1-a2">✎ Write your answer in the workbook</a></p>
+
+
+
 ## 4. Breaking the sequence
 
 Each stage has a matching defense.
@@ -93,6 +103,10 @@ Each stage has a matching defense.
 **Apply it now (5 minutes).** Pick the stage where you personally would be most vulnerable (lonely, grieving, curious about investing, stressed about money). Write one rule that breaks the sequence at that stage, and tell one person about it.
 
 </div>
+
+<p class="wb-link"><a href="/course/workbook/#wb-6-1-a3">✎ Write your answer in the workbook</a></p>
+
+
 
 <div class="cx" data-kind="quiz"><pre class="cx-src">? A new online friend's trading site lets you withdraw $300 after you deposit $2,000. Which stage is that?
 + The convincer :: A small, real win that answers "is this real?" with "you saw it yourself."
@@ -115,6 +129,10 @@ Label each event in this case with its stage.
 
 > (a) A man in a grief-support Facebook group messages a recent widow. (b) They talk every day for two months. (c) He mentions he's an engineer on an oil rig, and that he invests in gold. (d) He sends her a link to "his" trading site. (e) She invests $2,000 and withdraws $300. (f) Gold "drops"; he urges her to add $10,000 to average down. (g) She sends $60,000 from her savings. (h) The account freezes; customer service asks for a $9,000 "anti-money-laundering verification fee." (i) He stops responding. (j) A week later, a "fund recovery attorney" contacts her.
 
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-6-1-r1">✎ Write your answer in the workbook</a></p>
+
 <details>
 <summary>Answer key: Rep 1</summary>
 
@@ -126,6 +144,10 @@ Label each event in this case with its stage.
 
 In Rep 1, how much did the $300 withdrawal "cost" the scammer, and what did it buy them? Express it as a return on investment.
 
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-6-1-r2">✎ Write your answer in the workbook</a></p>
+
 <details>
 <summary>Answer key: Rep 2</summary>
 
@@ -136,6 +158,10 @@ The $300 came out of the widow's own $2,000 deposit, so it cost the scammer noth
 ### Rep 3 · Build: interrupt the con
 
 Pick the single stage where you think a friend or family member has the best chance of stopping this scam, and write what they could say. Explain why you chose that stage.
+
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-6-1-r3">✎ Write your answer in the workbook</a></p>
 
 <details>
 <summary>What a good answer covers</summary>

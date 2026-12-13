@@ -26,7 +26,10 @@ const price = site.course.price as string;
       <p class="eyebrow">{tiers.free.name}</p>
       <h2>Start here</h2>
       <ul>{tiers.free.includes.map((i) => <li>{i}</li>)}</ul>
-      {firstLesson && <a class="btn btn-ghost" href={`/course/${firstLesson.id}/`}>Read lesson 1</a>}
+      <div class="tier-actions">
+        {firstLesson && <a class="btn btn-ghost" href={`/course/${firstLesson.id}/`}>Read lesson 1</a>}
+        <a class="btn btn-ghost" href="/course/workbook/">See the workbook</a>
+      </div>
     </article>
     <article class="tier paid">
       <p class="eyebrow">{tiers.paid.name}{price && ` · ${price}`}</p>
@@ -92,4 +95,5 @@ const price = site.course.price as string;
   .tag.soon-tag { color: var(--rust); }
   @media (max-width: 720px) { h1 { font-size: 36px; } }
   .disclaimer { color: var(--soft); font-size: 14px; margin-top: 32px; }
+  .tier-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>

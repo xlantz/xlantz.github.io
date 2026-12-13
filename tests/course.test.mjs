@@ -69,3 +69,17 @@ test('free lessons carry interactive pieces, apply-it-now tasks and the script t
   }
   assert.match(read('course/arguments-and-fallacies/index.html'), /Module 1 field task/);
 });
+
+test('workbook: free pages print from one place, and each task links to its page', () => {
+  assert.ok(exists('course/workbook/index.html'));
+  const w = read('course/workbook/index.html');
+  assert.match(w, /<h1[^>]*>The workbook<\/h1>/);
+  assert.match(w, /Print or save as PDF/);
+  for (const id of ['wb-1-1-a1', 'wb-1-1-r1', 'wb-1-3-field', 'wb-6-1-r3']) assert.match(w, new RegExp(`id="${id}"`), id);
+  assert.doesNotMatch(w, /id="wb-2-1/, 'no paid lessons in the public workbook');
+  assert.doesNotMatch(w, /<summary>Answer key/, 'answer keys stay in the lessons');
+  const l = read('course/the-influence-map/index.html');
+  assert.match(l, /href="\/course\/workbook\/#wb-1-1-a1"/);
+  assert.match(l, /href="\/course\/workbook\/#wb-1-1"/);
+  assert.match(read('course/index.html'), /href="\/course\/workbook\/"/);
+});

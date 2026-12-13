@@ -6,6 +6,8 @@ summary: 'Ethos, pathos, logos and kairos, and the enthymeme: the argument that 
 
 Around 2,300 years ago Aristotle wrote the *Rhetoric*, the first systematic book on persuasion that survives. He defined rhetoric as the ability to see, in any given case, the available means of persuasion. Notice what that definition leaves out: it says nothing about winning. Aristotle wanted a speaker to *see* every option, the same skill you need to spot every option someone is using on you.
 
+<p class="wb-link wb-top"><a href="/course/workbook/#wb-1-2">✎ This lesson's workbook pages (7)</a></p>
+
 ## 1. The three proofs
 
 Aristotle said speeches persuade in three ways. Later writers gave them Greek labels you'll see everywhere.
@@ -45,6 +47,10 @@ Fake logos often comes as a return that sounds small. Try one here.
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-1-2-a1">✎ Write your answer in the workbook</a></p>
+
+
+
 ## 2. Kairos: the right moment
 
 *Kairos* is the timely moment, the opening when a message lands. The same pitch fails on a calm Tuesday and succeeds the week a bank collapses. Scams time themselves to news: tax-season IRS calls, fake FEMA aid after a hurricane, fake "refund" offers after a big data breach.
@@ -56,6 +62,10 @@ A useful question for any message: **why now?** If the only answer is "because t
 **Apply it now (3 minutes).** Look at the last three marketing emails or texts you received. For each one, answer "why now?" in a few words. Mark any where the only answer is a deadline they made up.
 
 </div>
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-2-a2">✎ Write your answer in the workbook</a></p>
+
+
 
 ## 3. The enthymeme: the argument with a missing step
 
@@ -76,6 +86,10 @@ How to defend: **say the missing premise out loud.** "This message is from my ba
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-1-2-a3">✎ Write your answer in the workbook</a></p>
+
+
+
 ## 4. Three settings for persuasion
 
 Aristotle sorted speeches by what they ask the audience to judge.
@@ -93,6 +107,10 @@ Scams usually blend genres. A Ponzi pitch opens with ceremonial praise of the fo
 **Apply it now (3 minutes).** Next time you see a pitch (an investment ad, a fundraising email, a product launch), label each part: ceremonial praise, judicial blame, or a deliberative "do this next." Notice where it switches from praising to asking.
 
 </div>
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-2-a4">✎ Write your answer in the workbook</a></p>
+
+
 
 <div class="cx" data-kind="quiz"><pre class="cx-src">? Which proof is a scammer using when they open with a calm voice, a title and hold music?
 + Ethos :: Ethos is the character a speaker shows while speaking. That first minute is built to show competence and trustworthiness.
@@ -119,6 +137,10 @@ For each line from a crypto investment pitch, name the main proof (ethos, pathos
 4. "The window for founding members closes at midnight."
 5. "Every trade is verified on the public blockchain."
 
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-2-r1">✎ Write your answer in the workbook</a></p>
+
 <details>
 <summary>Answer key: Rep 1</summary>
 
@@ -140,6 +162,10 @@ Write out the unstated premise in each enthymeme, then say whether it's true.
 2. "Thousands of people have already joined."
 3. "It's on the news, so it must be real."
 
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-2-r2">✎ Write your answer in the workbook</a></p>
+
 <details>
 <summary>Answer key: Rep 2</summary>
 
@@ -152,6 +178,10 @@ Write out the unstated premise in each enthymeme, then say whether it's true.
 ### Rep 3 · Analyze: genre switch
 
 Find a real fundraising email, ad or sales page. Mark where it's ceremonial (praise, identity, values) and where it turns deliberative (asking you to act). Write two sentences on why the ceremonial part comes first.
+
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-2-r3">✎ Write your answer in the workbook</a></p>
 
 <details>
 <summary>What a good answer covers</summary>

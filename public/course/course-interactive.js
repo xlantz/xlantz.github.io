@@ -312,7 +312,7 @@
       widgetShell(el, 'what a promised return really means', 'Enter a return as it is advertised. The calculator compounds it over a year, the way an investment would if the gains stayed in.',
         [{ k: 'r', label: 'Promised return', min: 0, max: 100, step: 0.5, value: 3, unit: '% per period' },
          { k: 'p', label: 'Periods in a year', min: 1, max: 365, step: 1, value: 52, unit: '52 = weekly, 12 = monthly' },
-         { k: 'a', label: 'Starting amount', min: 1, max: 1e7, step: 100, value: 1000, unit: '$' }],
+         { k: 'a', label: 'Starting amount ($)', min: 1, max: 1e7, step: 100, value: 1000 }],
         function (out, v) {
           var yr = Math.pow(1 + v.r / 100, v.p);
           var end = v.a * yr;
@@ -324,8 +324,8 @@
     ponzi: function (el) {
       widgetShell(el, 'run a Ponzi scheme', 'The fund earns nothing. Every payout comes from new deposits. Watch the gap between what investors are told they own and the cash that actually exists.',
         [{ k: 'r', label: 'Promised return', min: 0, max: 30, step: 0.5, value: 10, unit: '% a month' },
-         { k: 'd', label: 'Starting deposits', min: 1000, max: 1e8, step: 1000, value: 100000, unit: '$' },
-         { k: 'n', label: 'New money each month', min: 0, max: 1e8, step: 1000, value: 20000, unit: '$' },
+         { k: 'd', label: 'Starting deposits ($)', min: 1000, max: 1e8, step: 1000, value: 100000 },
+         { k: 'n', label: 'New money each month ($)', min: 0, max: 1e8, step: 1000, value: 20000 },
          { k: 'g', label: 'Growth in new money', min: -20, max: 30, step: 1, value: 3, unit: '% a month' },
          { k: 'w', label: 'Investors withdraw', min: 0, max: 50, step: 0.5, value: 3, unit: '% of balance a month' },
          { k: 's', label: 'Operator takes', min: 0, max: 50, step: 1, value: 10, unit: '% of deposits' }],
@@ -455,8 +455,29 @@
     if (widgets[name]) widgets[name](el);
   }
 
+  /* ---------- Workbook writing space ---------- */
+  function workbookSpace(el) {
+    var id = el.dataset.wb, lines = +el.dataset.lines || 6, key = 'pc-wb:' + id;
+    var item = el.closest('.wb-item'), h = item && item.querySelector('h4');
+    var saved = '';
+    try { saved = localStorage.getItem(key) || ''; } catch (e) {}
+    el.innerHTML = '<label class="cx-sr" for="' + id + '-t">Your answer: ' + esc(h ? h.textContent : '') + '</label>' +
+      '<textarea id="' + id + '-t" rows="' + Math.min(lines, 8) + '" placeholder="Write here, or print this page and write by hand."></textarea>' +
+      '<div class="wb-print" aria-hidden="true"><div class="wb-typed"></div>' + new Array(lines + 1).join('<div class="wb-ln"></div>') + '</div>';
+    var ta = el.querySelector('textarea'), pr = el.querySelector('.wb-typed');
+    ta.value = saved; pr.textContent = saved;
+    ta.addEventListener('input', function () {
+      pr.textContent = ta.value;
+      try { if (ta.value) localStorage.setItem(key, ta.value); else localStorage.removeItem(key); } catch (e) {}
+    });
+  }
+
   var kinds = { quiz: quiz, spot: spot, diagram: diagram, widget: widget };
   function enhance(root) {
+    (root || document).querySelectorAll('.wb-space:not([data-ready])').forEach(function (el) {
+      el.dataset.ready = '1';
+      try { workbookSpace(el); } catch (e) { if (window.console) console.error('course-interactive', e); }
+    });
     (root || document).querySelectorAll('.cx[data-kind]:not([data-ready])').forEach(function (el) {
       var src = el.querySelector('.cx-src');
       var f = kinds[el.dataset.kind];

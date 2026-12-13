@@ -4,6 +4,8 @@ title: 'The influence map'
 summary: 'Before you can study persuasion, you need to sort it. Learn to label any message on the influence spectrum, break it into its five parts, and measure how much it changed someone''s mind.'
 ---
 
+<p class="wb-link wb-top"><a href="/course/workbook/#wb-1-1">✎ This lesson's workbook pages (7)</a></p>
+
 ## 1. Three tests for any message
 
 | Test | The question | A pass | A fail |
@@ -26,6 +28,10 @@ caption: A message that passes all three is honest persuasion, even when it is o
 **Apply it now (5 minutes).** Open your messages, email or social feed and find the last thing that asked you to buy, click, sign or believe something. Run it through the three tests. Write one line per test: pass, fail, or can't tell, and why.
 
 </div>
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-1-a1">✎ Write your answer in the workbook</a></p>
+
+
 
 ## 2. The five forms of influence
 
@@ -63,6 +69,10 @@ caption: Propaganda sits in the middle because it can be true or false. What def
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-1-1-a2">✎ Write your answer in the workbook</a></p>
+
+
+
 ## 3. Lasswell's five questions
 
 In 1948 the political scientist Harold Lasswell boiled any act of communication down to five questions: who says what, in which channel, to whom, with what effect. They remain the best first cut for analyzing a message.
@@ -90,6 +100,10 @@ title: Lasswell's five questions
 **Apply it now (5 minutes).** Take one ad or sponsored post you saw today and fill in the five questions in a note on your phone. Spend the most time on Who: is the apparent sender the same as the real one?
 
 </div>
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-1-a3">✎ Write your answer in the workbook</a></p>
+
+
 
 ## 4. Measuring persuasion
 
@@ -126,6 +140,10 @@ caption: Six of the 20 points would have happened without the ad. Credit only th
 
 </div>
 
+<p class="wb-link"><a href="/course/workbook/#wb-1-1-a4">✎ Write your answer in the workbook</a></p>
+
+
+
 <div class="cx" data-kind="quiz"><pre class="cx-src">? A message gives no evidence for its claim. Which test does it fail?
 - Truth :: Truth asks whether something is false or misleading. Missing evidence makes a message weak, not dishonest.
 - Transparency :: Transparency is about who is speaking and what they want, not about evidence.
@@ -154,6 +172,10 @@ For each message, mark Truth, Transparency and Consent as pass or fail, name the
 5. A caller claiming to be the sheriff's office: "You missed jury duty. Pay the fine in gift cards today or a deputy will arrest you tonight."
 6. A government poster during wartime urging citizens to report neighbors who hoard food.
 
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-1-r1">✎ Write your answer in the workbook</a></p>
+
 <details>
 <summary>Answer key: Rep 1</summary>
 
@@ -177,6 +199,10 @@ Fill in all five Lasswell rows, giving both the real and the apparent sender for
 > Maria, 52, gets a text: "Hi Jenny, are we still on for dinner Friday?" She replies that it's the wrong number. The sender, "Lily," apologizes, and they chat for weeks on WhatsApp. Lily mentions she's made a lot through a crypto trading platform her uncle uses and shows screenshots of her gains. She offers to help Maria start small. Maria deposits $500, sees it grow on the platform, and withdraws $100 successfully. Encouraged, she deposits $40,000 from her retirement account. When she tries to withdraw, the platform demands a 20% "tax" first. Lily stops responding.
 
 Then answer: which detail is designed to defeat Maria's skepticism, and which of the three tests does it trick her into thinking the platform passes?
+
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-1-r2">✎ Write your answer in the workbook</a></p>
 
 <details>
 <summary>Answer key: Rep 2</summary>
@@ -218,6 +244,10 @@ R8,control,40,45
 2. Compute the average change for each group.
 3. Compute the video's persuasion effect.
 4. In one sentence, explain what would have gone wrong without a control group.
+
+
+
+<p class="wb-link"><a href="/course/workbook/#wb-1-1-r3">✎ Write your answer in the workbook</a></p>
 
 <details>
 <summary>Answer key: Rep 3</summary>
