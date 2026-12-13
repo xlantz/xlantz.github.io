@@ -21,8 +21,20 @@
     d = d === undefined ? 0 : d;
     return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   };
-  var money = function (n) { return (n < 0 ? '−$' : '$') + num(Math.abs(n)); };
+  var money = function (n) { return (n < 0 ? '−$' : '$') + (Math.abs(n) >= 1e9 ? big(Math.abs(n)) : num(Math.abs(n))); };
+  // Short money for chart axes and tooltips: $950, $12.5K, $3.2M, $1.1B, $4.0T.
+  var moneyShort = function (y) {
+    var a = Math.abs(y), sg = y < 0 ? '−$' : '$';
+    if (a >= 1e15) return sg + '1,000T+';
+    if (a >= 1e12) return sg + num(a / 1e12, 1) + 'T';
+    if (a >= 1e9) return sg + num(a / 1e9, 1) + 'B';
+    if (a >= 1e6) return sg + num(a / 1e6, 1) + 'M';
+    if (a >= 1e4) return sg + num(a / 1e3, 1) + 'K';
+    return sg + num(a);
+  };
   var big = function (n) {
+    if (n >= 1e15) return 'over 1,000 trillion';
+    if (n >= 1e12) return num(n / 1e12, 1) + ' trillion';
     if (n >= 1e9) return num(n / 1e9, 1) + ' billion';
     if (n >= 1e6) return num(n / 1e6, 1) + ' million';
     return num(n);
@@ -108,7 +120,7 @@
           var fb = fs.querySelector('.cx-fb');
           fb.className = 'cx-fb ' + (o.ok ? 'ok' : 'no');
           fb.innerHTML = (o.ok ? '<strong>Right.</strong> ' : '<strong>Not quite.</strong> ') + fmt(o.why || '') +
-            (!o.ok && good && good.why ? ' <span class="cx-also">The answer: ' + fmt(good.text) + '. ' + fmt(good.why) + '</span>' : '');
+            (!o.ok && good && good.why ? ' <span class="cx-also">The answer: ' + fmt(good.text) + (/[.?!]["”']?$/.test(good.text) ? ' ' : '. ') + fmt(good.why) + '</span>' : '');
           answered += 1; if (o.ok) right += 1;
           if (answered === qs.length) {
             box.querySelector('.cx-score').textContent = 'You got ' + right + ' of ' + qs.length + '.';
@@ -332,8 +344,9 @@
         function (out, v) {
           var yr = Math.pow(1 + v.r / 100, v.p);
           var end = v.a * yr;
-          out.innerHTML = '<p class="cx-big">' + (yr > 1e6 ? 'more than ' + big((yr - 1) * 100) : num((yr - 1) * 100)) + '% a year</p>' +
-            '<p>' + money(v.a) + ' would become <strong>' + (end > 1e9 ? 'about $' + big(end) : money(end)) + '</strong> after one year.</p>' +
+          var pct = (yr - 1) * 100;
+          out.innerHTML = '<p class="cx-big">' + (pct >= 1e15 ? 'Over 1,000 trillion' : pct >= 1e6 ? 'About ' + big(pct) : num(pct)) + '% a year</p>' +
+            '<p>' + money(v.a) + ' would become <strong>' + (end >= 1e15 ? 'more than $1,000 trillion' : end >= 1e9 ? 'about ' + money(end) : money(end)) + '</strong> after one year' + (end >= 1e14 ? ', more money than exists in the world' : '') + '.</p>' +
             '<p class="cx-note">For scale: long-run US stock returns have averaged roughly 10% a year before inflation, with losing years along the way. A steady return far above that is a red flag in itself.</p>';
         });
     },
@@ -358,7 +371,7 @@
           }
           var series = [{ name: 'Told they own', color: '--cx-2', pts: o }, { name: 'Cash on hand', color: '--cx-1', pts: c }];
           var opt = { label: 'Promised balances versus cash over 60 months', xlabel: 'Month', xfmt: function (i) { return 'Month ' + i; },
-            yfmt: function (y) { return Math.abs(y) >= 1e6 ? (y < 0 ? '−$' : '$') + num(Math.abs(y) / 1e6, 1) + 'M' : money(y); }, ymin: Math.min(0, Math.min.apply(null, c)) };
+            yfmt: moneyShort, ymin: Math.min(0, Math.min.apply(null, c)) };
           out.innerHTML = '<p class="cx-big">' + (fail > 0 ? 'Out of cash in month ' + fail : 'Still paying at month 60') + '</p>' +
             '<p>' + (fail > 0 ? 'At that point investors are told they own ' + money(o[fail]) + '.' : 'Investors are told they own ' + money(o[months]) + ', and there is ' + money(c[months]) + ' in cash. The gap is ' + money(o[months] - c[months]) + '.') +
             ' Below $0 on the chart, the scheme can\'t pay what investors ask for. Try setting new money growth to 0 or below, the way it goes when trust breaks.</p>' + lineChart(series, opt);
@@ -378,7 +391,7 @@
             if (worldL) break;
             level += 1; need *= v.k;
           }
-          out.innerHTML = '<p class="cx-big">Level ' + worldL + ' needs more people than live on Earth</p>' +
+          out.innerHTML = '<p class="cx-big">By level ' + worldL + ', it needs more people than live on Earth</p>' +
             '<p>The scheme passes the whole US population (about 340 million) by level ' + usL + '. Because each level is ' + v.k + ' times bigger than the one above, about ' + num((v.k - 1) / v.k * 100) + '% of members are on the bottom level at any moment, and the bottom level is the one that can\'t recruit.</p>' +
             '<table><thead><tr><th>Level</th><th>New members needed</th><th>Everyone so far</th></tr></thead><tbody>' + rows + '</tbody></table>';
         });
@@ -407,12 +420,16 @@
         function (out, v) {
           var N = Math.max(1000, v.base * 10), real = N / v.base, fake = N - real;
           var tp = real * v.hit / 100, fp = fake * v.fa / 100, post = tp + fp > 0 ? tp / (tp + fp) : 0;
-          var lr = v.fa > 0 ? (v.hit / v.fa) : Infinity;
+          var lr = v.fa > 0 ? (v.hit / v.fa) : Infinity, d1 = function (x) { return num(x, x > 0 && x < 10 ? 1 : 0); };
+          if (tp + fp === 0) {
+            out.innerHTML = '<p class="cx-big">No message shows this clue</p><p>With both rates at 0%, the clue never appears, so it can\'t tell you anything. Raise one of them.</p>';
+            return;
+          }
           out.innerHTML = '<p class="cx-big">' + (post === 0 ? 'None of the messages with the clue are real' : post >= 0.1 ? num(post * 100, 1) + '% of messages with the clue are real' : '1 in ' + num(1 / post) + ' messages with the clue is real') + '</p>' +
-            '<p>Picture ' + num(N) + ' messages: ' + num(real, real < 10 ? 1 : 0) + ' real, ' + num(fake) + ' fake. The clue shows up in ' + num(tp, tp < 10 ? 1 : 0) + ' real ones and ' + num(fp) + ' fakes.</p>' +
+            '<p>Picture ' + num(N) + ' messages: ' + d1(real) + ' real, ' + num(fake) + ' fake. The clue shows up in ' + d1(tp) + ' real ones and ' + d1(fp) + ' fakes.</p>' +
             '<div class="cx-split" aria-hidden="true"><i class="tp" style="width:' + Math.max(post * 100, 0.6) + '%"></i><i class="fp" style="width:' + (100 - post * 100) + '%"></i></div>' +
             '<p class="cx-legend"><span><i class="tp"></i>Real, with clue</span><span><i class="fp"></i>Fake, with clue</span></p>' +
-            '<p class="cx-note">The clue is ' + (lr === Infinity ? 'only ever seen in real ones' : num(lr, 1) + ' times as likely in a real message as in a fake') + '. Below about 2, it barely moves the odds.</p>';
+            '<p class="cx-note">' + (lr === Infinity ? 'The clue is only ever seen in real ones, so it rules fakes out.' : lr < 1 ? 'The clue is more common in fakes than in real messages, so seeing it points toward a fake.' : 'The clue is ' + num(lr, 1) + ' times as likely in a real message as in a fake. Below about 2, it barely moves the odds.') + '</p>';
         });
     },
     sir: function (el) {
@@ -425,7 +442,7 @@
           var N = 10000, I = v.i, R = (N - I) * v.v / 100, S = N - I - R, days = 120;
           var s = [S], ii = [I], r = [R], peak = I, peakDay = 0;
           for (var d = 1; d <= days; d++) {
-            var nb = v.b * S * I / N, rec = v.g * I;
+            var nb = Math.min(S, v.b * S * I / N), rec = v.g * I;
             S -= nb; I += nb - rec; R += rec;
             s.push(S); ii.push(I); r.push(R);
             if (I > peak) { peak = I; peakDay = d; }
@@ -435,7 +452,7 @@
           var opt = { label: 'Susceptible, spreading and stopped over 120 days', xlabel: 'Day', ymax: N, xfmt: function (i) { return 'Day ' + i; }, yfmt: function (y) { return num(y); } };
           var r0 = v.b / v.g, reff = r0 * (1 - v.v / 100) * (N - v.i) / N;
           out.innerHTML = '<p class="cx-big">R₀ = ' + num(r0, 1) + (v.v ? ', effective ' + num(reff, 1) : '') + '</p>' +
-            '<p>' + (peakDay === 0 ? 'The story never grows: believers quit faster than they convert people.' : 'Spreading peaks on day ' + peakDay + ' at ' + num(peak) + ' people.') + ' In all, ' + num(ever) + ' people believe it at some point.</p>' +
+            '<p>' + (peakDay === 0 ? 'The story never grows: believers quit faster than they convert people.' : 'Spreading peaks on day ' + peakDay + ' at ' + num(peak) + ' people.') + ' In all, ' + num(ever) + (Math.round(ever) === 1 ? ' person believes' : ' people believe') + ' it at some point.</p>' +
             lineChart(series, opt) + '<details class="cx-table"><summary>Show the numbers</summary><table><thead><tr><th>Day</th><th>Not yet</th><th>Spreading</th><th>Stopped</th></tr></thead><tbody>' +
             [0, 10, 20, 30, 40, 60, 80, 100, 120].map(function (d) { return '<tr><td>' + d + '</td><td>' + num(s[d]) + '</td><td>' + num(ii[d]) + '</td><td>' + num(r[d]) + '</td></tr>'; }).join('') + '</tbody></table></details>';
           hookChart(out, series, opt);

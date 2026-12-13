@@ -164,6 +164,7 @@ button.cx-opt:focus-visible, .cx-chunk:focus-visible, .cx-person:focus-visible, 
 .wb .wb-item > :last-child { margin-bottom: 0; }
 .wb-space textarea { width: 100%; min-height: 6em; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; font: inherit; font-size: 16px; line-height: 2em; color: var(--ink); resize: vertical;
   background: var(--ground, transparent) repeating-linear-gradient(transparent, transparent calc(2em - 1px), var(--rule) calc(2em - 1px), var(--rule) 2em); background-attachment: local; }
+.wb-space textarea::placeholder { color: var(--soft, #6b6358); opacity: 1; }
 .wb-print { display: none; }
 @media print {
   .wb .wb-item { background: none; border: 1px solid #999; padding: 12px 14px; margin-bottom: 14px; }
