@@ -25,9 +25,9 @@ For about five days, Jason heard insults about himself, his girlfriend, his past
 
 After four days, Jason pretended to agree. Ross took him out to a family dinner to celebrate. At the restaurant, Jason was allowed to go to the restroom alone. He ran out and called the police.
 
-Ross was charged criminally and acquitted in 1993. Two of his helpers pleaded guilty to coercion. Then Jason sued Ross, the two helpers and the Cult Awareness Network. In 1995, a jury awarded him about $4.9 million. The network couldn't pay and went bankrupt in 1996. In bankruptcy court, a Scientologist lawyer bought its name, logo and hotline number.
+Ross was charged criminally and acquitted in January 1994. Two of his helpers pleaded guilty to coercion. Then Jason sued Ross, the two helpers and the Cult Awareness Network. In 1995, a jury awarded him about $4.9 million. The network couldn't pay and went bankrupt in 1996. In bankruptcy court, a Scientologist lawyer bought its name, logo and hotline number.
 
-So what had flagged Jason's church as a "cult"? Nothing I could find. Jason's mother objected to its "strict holiness code," as a Cult Awareness Network spokesperson told *Christianity Today*. But most religions have a code they live by, and that alone doesn't make a group a cult. Jason himself called it "the most harmless church out there."
+So what had flagged Jason's church as a "cult"? Nothing I could find. The closest thing to a reason came from the Cult Awareness Network's own director, who told *Christianity Today* that members had to follow a strict holiness code. But most religions have a code they live by, and that alone doesn't make a group a cult. Jason himself called his church "the absolute opposite of a cult."
 
 Now consider a group where the warning signs were real.
 
@@ -43,7 +43,7 @@ Taking that danger seriously might have saved lives. Calling Jason's church a cu
 
 The word "cult" is hazy. It covers everything from a strange but harmless belief to an abusive group built to control people.
 
-It comes from the Latin *cultus*, "worship," and it once meant ordinary religious devotion, like Rome's imperial cult. Today, scholars agree the word has no settled meaning, and most avoid it in favor of "new religious movements." It still helps survivors describe what happened to them (Thomas & Graham-Hyde, LSE).
+It comes from the Latin *cultus*, "worship," and it once meant ordinary religious devotion, like Rome's imperial cult. Today, scholars agree the word has no settled meaning (Thomas & Graham-Hyde, LSE), and most avoid it in favor of terms like "new religious movements" (Moore, 2018). It still helps survivors describe what happened to them (Thomas & Graham-Hyde).
 
 Anyone could call CrossFit, skateboarding, Christianity or yoga a cult. Many people are deeply devoted to them. They show up regularly, use in-group words, and may have practices that look strange from outside. But there's a clear difference between these and groups like Jonestown, Heaven's Gate and NXIVM.
 
@@ -55,7 +55,7 @@ If the word is that fuzzy, why does it carry so much weight?
 
 Because it's so vague, people throw it at anything they disagree with. That is an extremely irresponsible use of language. At best, people mock and ridicule those in the "cult." At worst, they commit brutal acts, because the label has dehumanized the members.
 
-Dehumanizing labels raise aggression. In a 1975 experiment by Albert Bandura and colleagues, people gave stronger electric shocks to targets who had been described as "animalistic" and "rotten." Scholars avoid the word for a related reason: it often says more about the person using it than about the group (Thomas & Graham-Hyde, LSE).
+Dehumanizing labels raise aggression. In a 1975 experiment by Albert Bandura and colleagues, people gave what they believed were stronger electric shocks to targets who had been described as "animalistic" and "rotten." Scholars avoid the word for a related reason: it often says more about the person using it than about the group (Thomas & Graham-Hyde, LSE).
 
 Even when a group really is dangerous, like Heaven's Gate or Jonestown, its members shouldn't be dehumanized. They aren't subhuman or inferior. Calling them cult members, or calling their group a cult, can push them further in. Suzanne Newcombe, who studies religion at The Open University, warns that these labels can back up what the group already tells members: that outsiders can't understand them.
 
@@ -69,7 +69,7 @@ Jason's story shows what happens when we label a group a cult simply because we 
 
 Writer and linguist Amanda Montell makes the case in her 2021 book *Cultish: The Language of Fanaticism* that language is where these groups get their power, and that the same tools show up everywhere from fitness studios to multilevel marketing companies. I'd go a step further. Language, in the broad sense of any verbal or nonverbal communication, is what makes groups possible: religions, workplaces and cults alike. Many linguists use a much narrower definition. In my opinion, that doesn't do justice to what language is, since we use both verbal and nonverbal communication all the time.
 
-Babies point with shared meaning by about 14 months, before they can say much (Moll & Tomasello, 2007). Wild chimpanzees use 66 gestures with 19 meanings (Hobaiter & Byrne, 2014).
+Babies start pointing to share things with other people at around 11 to 12 months, before they can say much (Tomasello, Carpenter & Liszkowski, 2007). Wild chimpanzees use 66 gestures with 19 meanings (Hobaiter & Byrne, 2014).
 
 Think of the groups you belong to: the military, a church, a rock-climbing gym, a neighborhood walking group, your workplace. Think of the words, phrases, acronyms and gestures that are different there, or mean something different from "standard" English. To an outsider, that could look strange, and could be mislabeled as a cult.
 
@@ -79,7 +79,7 @@ So how do you tell the difference?
 
 A cult can look loving at first. Inside, the leaders work to control the members, and the members get hurt.
 
-Many harmful groups pull people in along a similar path. In a classic 1965 study of early converts to the Unification Church, sociologists John Lofland and Rodney Stark found that joining usually came down to three social steps. New people formed warm bonds with members. Their ties to people outside the group weakened. Then they spent more and more of their time with the group. In groups researchers describe as abusive, a fourth step shows up: pressure on anyone who doubts or tries to leave, such as fear of what will happen to them outside (Saldaña et al., 2017).
+Many harmful groups pull people in along a similar path. In a classic 1965 study of early converts to the Unification Church, sociologists John Lofland and Rodney Stark found that the final stretch of joining usually came down to three social steps. New people formed warm bonds with members. Their ties to people outside the group weakened. Then they spent more and more of their time with the group. In groups researchers describe as abusive, a fourth step shows up: pressure on anyone who doubts or tries to leave, such as fear of what will happen to them outside (Saldaña et al., 2017).
 
 Affection alone isn't a warning sign. It becomes one when a pattern of control follows. If a person or group love-bombs you, showering you with affection, praise and attention early on, keep your guard up. Watch whether they're using it to befriend you or to gain control.
 
@@ -119,7 +119,7 @@ Run both of our stories through the list, and the difference is stark.
 | Indoctrination | None on record | Yes. Members gave up their names, gender and former lives. |
 | Single unquestionable leader | None on record. A local pastor in a larger denomination (United Pentecostal Church International). | Yes. Applewhite ("Do") and Nettles ("Ti") held both religious and day-to-day authority. |
 | Information control | None on record | Yes. Became reclusive from 1976, and used loaded words: "vehicle" or "container" for the body, "graduation" for death, "Next Level." |
-| Control over personal life | A "strict holiness code" (dress and behavior), common to many conservative churches | Yes. Strict rules banning sex and drugs, shared money and property, new names ending in "-ody," and eight men, including Applewhite, castrated. |
+| Control over personal life | A strict holiness code (dress and behavior), common to many conservative churches | Yes. Strict rules banning sex and drugs, shared money and property, new names ending in "-ody," and eight men, including Applewhite, castrated. |
 | Love bombing | None on record | None on record in the sources checked. The group recruited through public meetings and ads. |
 
 ## What to do if you spot the signs
