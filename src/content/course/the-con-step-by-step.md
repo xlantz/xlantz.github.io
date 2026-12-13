@@ -54,7 +54,7 @@ Each stage has a matching defense.
 | Convincer | Treat a small successful withdrawal as **no evidence** about a large one |
 | Breakdown and send | Set a hard limit in advance; never borrow to invest |
 | Touch | A fee to withdraw your own money means the money is gone. Stop paying |
-| Blow-off and fix | Report it (in the US: the FBI's IC3 and the FTC). Ignore anyone offering to recover funds for a fee |
+| Blow-off and fix | Report it (in the US: the FBI's IC3 and the FTC; elsewhere, your national fraud reporting service). Ignore anyone offering to recover funds for a fee |
 
 ## Practice reps
 
