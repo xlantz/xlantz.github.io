@@ -505,8 +505,66 @@
     });
   }
 
+  /* ---------- Progress: lessons marked complete, kept in this browser ----------
+     <div data-progress data-ids="1.1,1.2" data-label="Your progress" [data-hrefs="a,b"] [data-size="sm"]>
+     <button data-done-toggle="1.1">   <span data-done-mark="1.1" hidden>   */
+  var DONE_KEY = 'pc-done';
+  function doneGet() {
+    try { var v = JSON.parse(localStorage.getItem(DONE_KEY) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function doneSet(id, on) {
+    var d = doneGet();
+    if (on) d[id] = Date.now(); else delete d[id];
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(d)); } catch (e) {}
+    refreshProgress();
+  }
+  function refreshProgress(root) {
+    var d = doneGet(), r = root || document;
+    r.querySelectorAll('[data-progress]').forEach(function (el) {
+      var ids = (el.dataset.ids || '').split(',').filter(Boolean);
+      var hrefs = (el.dataset.hrefs || '').split(',');
+      var label = el.dataset.label || 'Your progress';
+      if (!el.dataset.ready) {
+        el.dataset.ready = '1';
+        el.classList.add('cx-prog');
+        if (el.dataset.size === 'sm') el.classList.add('cx-prog-sm');
+        el.innerHTML = '<p class="cx-prog-head"><span class="cx-prog-label">' + esc(label) + '</span><span class="cx-prog-count"></span></p>' +
+          '<div class="cx-prog-bar" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="' + ids.length + '"><i></i></div>' +
+          (el.dataset.hrefs ? '<a class="cx-prog-next" hidden></a>' : '');
+      }
+      var n = ids.filter(function (id) { return d[id]; }).length, pct = ids.length ? n / ids.length * 100 : 0;
+      var txt = n === ids.length && n ? 'All ' + n + ' complete' : n + ' of ' + ids.length + ' complete';
+      el.querySelector('.cx-prog-count').textContent = txt;
+      var bar = el.querySelector('.cx-prog-bar');
+      bar.setAttribute('aria-valuenow', n); bar.setAttribute('aria-valuetext', txt);
+      bar.querySelector('i').style.width = pct + '%';
+      el.classList.toggle('is-complete', n === ids.length && n > 0);
+      var a = el.querySelector('.cx-prog-next');
+      if (a) {
+        var k = -1;
+        ids.forEach(function (id, i) { if (k < 0 && !d[id]) k = i; });
+        if (k < 0 || !hrefs[k]) a.hidden = true;
+        else { a.hidden = false; a.href = hrefs[k]; a.textContent = (n ? 'Continue with lesson ' : 'Start with lesson ') + ids[k] + ' →'; }
+      }
+    });
+    r.querySelectorAll('[data-done-toggle]').forEach(function (b) {
+      var on = !!d[b.dataset.doneToggle];
+      b.classList.toggle('is-done', on);
+      b.innerHTML = on ? '<span class="cx-tick" aria-hidden="true">✓</span>Lesson complete' : 'Mark lesson complete';
+      b.title = on ? 'Marked complete. Press again to undo.' : '';
+    });
+    r.querySelectorAll('[data-done-mark]').forEach(function (m) { m.hidden = !d[m.dataset.doneMark]; });
+  }
+  window.addEventListener('storage', function (e) { if (e.key === DONE_KEY) refreshProgress(); });
+
   var kinds = { quiz: quiz, spot: spot, diagram: diagram, widget: widget };
   function enhance(root) {
+    (root || document).querySelectorAll('[data-done-toggle]:not([data-ready])').forEach(function (b) {
+      b.dataset.ready = '1';
+      b.addEventListener('click', function () { doneSet(b.dataset.doneToggle, !doneGet()[b.dataset.doneToggle]); });
+    });
+    refreshProgress(root);
     (root || document).querySelectorAll('.wb-space:not([data-ready])').forEach(function (el) {
       el.dataset.ready = '1';
       try { workbookSpace(el); } catch (e) { if (window.console) console.error('course-interactive', e); }
@@ -519,7 +577,7 @@
       try { f(el, src.textContent); } catch (e) { el.removeAttribute('data-ready'); if (window.console) console.error('course-interactive', e); }
     });
   }
-  window.CourseInteractive = { enhance: enhance };
+  window.CourseInteractive = { enhance: enhance, progress: { get: doneGet, set: doneSet, refresh: refreshProgress } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { enhance(); });
   else enhance();
 })();

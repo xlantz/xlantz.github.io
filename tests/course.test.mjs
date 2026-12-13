@@ -83,3 +83,14 @@ test('workbook: free pages print from one place, and each task links to its page
   assert.match(l, /href="\/course\/workbook\/#wb-1-1"/);
   assert.match(read('course/index.html'), /href="\/course\/workbook\/"/);
 });
+
+test('progress: lessons can be marked complete, and the course page tracks only lessons that exist', () => {
+  const l = read('course/the-influence-map/index.html');
+  assert.match(l, /data-done-toggle="1\.1"/);
+  assert.match(l, /data-progress[^>]*data-ids="1\.1,1\.2,1\.3,6\.1"/);
+  const c = read('course/index.html');
+  assert.match(c, /data-label="Your progress through the free lessons"[^>]*data-ids="1\.1,1\.2,1\.3,6\.1"|data-ids="1\.1,1\.2,1\.3,6\.1"[^>]*data-label="Your progress through the free lessons"/);
+  assert.match(c, /data-done-mark="6\.1"/);
+  assert.doesNotMatch(c, /data-done-mark="2\.1"/, 'no marks for lessons without a page');
+  assert.match(c, /course-interactive\.js/);
+});
