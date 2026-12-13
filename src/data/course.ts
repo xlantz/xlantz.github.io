@@ -136,14 +136,14 @@ export const tiers = {
       'Quick checks, diagrams and "apply it now" tasks in every free lesson',
       'Practice reps with answer keys for every free lesson',
       'Printable workbook pages for the free lessons',
-      'The full syllabus and reading list',
+      'The full syllabus',
     ],
   },
   paid: {
     name: 'Full course',
     includes: [
       `All ${allLessons.length} lessons across ${modules.length} modules`,
-      'Practice reps, quick checks and calculators for every lesson',
+      'Practice reps and quick checks throughout, plus calculators, diagrams and spot-the-tactic exercises',
       'A real-world field task at the end of each module',
       'The full printable workbook, with every task in one place',
       'The capstone: take apart a real scam, start to finish',
