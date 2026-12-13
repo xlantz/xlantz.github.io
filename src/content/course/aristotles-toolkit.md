@@ -4,13 +4,13 @@ title: "Aristotle's toolkit"
 summary: 'Ethos, pathos, logos and kairos, and the enthymeme: the argument that works because the audience fills in the missing step. A 2,300-year-old checklist that still explains most of what you see in ads, sermons and scam scripts.'
 ---
 
-Around 2,300 years ago Aristotle wrote the *Rhetoric*, the first systematic book on persuasion that survives. He defined rhetoric as the ability to see, in any given case, the available means of persuasion. Notice what that definition leaves out: it says nothing about winning. Aristotle wanted a speaker to *see* every option, the same skill you need to spot every option someone is using on you.
+Around 2,300 years ago Aristotle wrote the *Rhetoric*, one of the first systematic books on persuasion that survive. He defined rhetoric as the ability to see, in any given case, the available means of persuasion. Notice what that definition leaves out: it says nothing about winning. Aristotle wanted a speaker to *see* every option, the same skill you need to spot every option someone is using on you.
 
 <p class="wb-link wb-top"><a href="/course/workbook/#wb-1-2">✎ This lesson's workbook pages (7)</a></p>
 
 ## 1. The three proofs
 
-Aristotle said speeches persuade in three ways. Later writers gave them Greek labels you'll see everywhere.
+Aristotle said speeches persuade in three ways. They're known today by the Greek labels you'll see everywhere.
 
 | Proof | What persuades | Honest use | Abused |
 | --- | --- | --- | --- |

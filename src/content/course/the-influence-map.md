@@ -18,8 +18,8 @@ Reading the Truth test correctly: it asks whether anything is false or misleadin
 
 <div class="cx" data-kind="diagram"><pre class="cx-src">type: flow
 title: Three tests for any message
-- Truth, because claims need evidence to be honest :: Truth asks whether something is false or misleading. Missing evidence makes a message weak, not dishonest.
-- Transparency, because the reasoning is hidden :: Transparency is about who is speaking and what they want, not about evidence.
+- Truth :: Is anything false, or left out so the picture is false?
+- Transparency :: Can you see who is speaking and what they want?
 - Consent :: Are you free to think it over and say no?
 caption: A message that passes all three is honest persuasion, even when it is one-sided. A message that fails any one deserves a closer look.</pre></div>
 
@@ -145,8 +145,8 @@ caption: Six of the 20 points would have happened without the ad. Credit only th
 
 
 <div class="cx" data-kind="quiz"><pre class="cx-src">? A message gives no evidence for its claim. Which test does it fail?
-- Truth :: Truth asks whether something is false or misleading. Missing evidence makes a message weak, not dishonest.
-- Transparency :: Transparency is about who is speaking and what they want, not about evidence.
+- Truth, because claims need evidence to be honest :: Truth asks whether something is false or misleading. Missing evidence makes a message weak, not dishonest.
+- Transparency, because the reasoning is hidden :: Transparency is about who is speaking and what they want, not about evidence.
 + None of the three :: A message with no evidence is weak, not dishonest. It fails Truth only if a claim is false or an omission makes the picture false.
 ? A shopping site shows a countdown timer that resets every time you reload the page. What form of influence is it?
 - Honest persuasion :: A real deadline would be honest persuasion. This one is fake.
