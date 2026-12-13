@@ -41,7 +41,16 @@ test('only free lessons live in the public repo', () => {
   }
 });
 
+test('all four free lessons get pages, and the syllabus links each one', () => {
+  const h = read('course/index.html');
+  for (const s of ['the-influence-map', 'aristotles-toolkit', 'arguments-and-fallacies', 'the-con-step-by-step']) {
+    assert.ok(exists(`course/${s}/index.html`), s);
+    assert.ok(h.includes(`href="/course/${s}/"`), `syllabus links ${s}`);
+  }
+  assert.doesNotMatch(h, /Coming soon/);
+});
+
 test('no personal course details leak onto the course pages', () => {
-  for (const p of ['course/index.html', 'course/the-influence-map/index.html'])
+  for (const p of ['course/index.html', 'course/the-influence-map/index.html', 'course/aristotles-toolkit/index.html', 'course/arguments-and-fallacies/index.html', 'course/the-con-step-by-step/index.html'])
     assert.doesNotMatch(read(p), /CFO|MBA|Polish|claude\.ai|Anki|your mission/i, p);
 });

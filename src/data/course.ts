@@ -24,7 +24,7 @@ export interface Module {
 export const course = {
   title: 'The Persuasion Course',
   subtitle: 'How language, influence and deception work, and how scams use them',
-  pace: 'Self-paced. Each lesson takes about an hour, plus short practice reps.',
+  pace: 'Self-paced. Each lesson takes about half an hour, practice reps included.',
 };
 
 export const modules: Module[] = [
