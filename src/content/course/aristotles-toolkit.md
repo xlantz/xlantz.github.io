@@ -22,11 +22,40 @@ Three points people often miss:
 - **Pathos isn't cheating.** Emotions are how people judge what matters. Fear of a real danger is the correct response to a real danger. The question is whether the emotion fits the facts.
 - **Logos can be fake too.** Numbers, charts and technical words *look* like logos. A scam pitch full of "blockchain arbitrage" and "algorithmic yield" is pathos (excitement) dressed as logos.
 
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: triangle
+title: Aristotle's three proofs
+center: the message
+- Ethos :: the speaker's character, as shown in the message itself
+- Pathos :: the audience's emotions, and whether they fit the facts
+- Logos :: the reasons and evidence, or numbers that only look like them</pre></div>
+
+<div class="cx" data-kind="spot"><pre class="cx-src">title: Text message
+from: +1 (555) 014-2290
+task: Tap each phrase that leans on ethos, pathos or a fake kind of logos. Then press Check.
+[[Hi, this is Daniel from CoinVault Security.|Ethos: a familiar-sounding company name and a security title]] [[We detected an unauthorized login from Lagos, Nigeria.|Pathos: fear, made vivid with a far-off place]] [[Your account will be frozen in 30 minutes|Pathos and false kairos: an invented deadline]] unless you verify. [[Our system flagged 3 suspicious transactions totaling $4,812.33.|Fake logos: precise numbers that prove nothing]] Reply YES to receive a secure verification link.
+note: This is a made-up example built on a common pattern. Real companies tell you to open their app or call the number on their website, not to reply to a text.</pre></div>
+
+Fake logos often comes as a return that sounds small. Try one here.
+
+<div class="cx" data-kind="widget"><pre class="cx-src">compound</pre></div>
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Pick one ad you've seen this week. Write one sentence each for its ethos, pathos and logos. Then ask: does the emotion fit the facts, and is the logos real evidence or just numbers?
+
+</div>
+
 ## 2. Kairos: the right moment
 
 *Kairos* is the timely moment, the opening when a message lands. The same pitch fails on a calm Tuesday and succeeds the week a bank collapses. Scams time themselves to news: tax-season IRS calls, fake FEMA aid after a hurricane, fake "refund" offers after a big data breach.
 
 A useful question for any message: **why now?** If the only answer is "because they set a deadline," you're looking at manufactured kairos.
+
+<div class="apply">
+
+**Apply it now (3 minutes).** Look at the last three marketing emails or texts you received. For each one, answer "why now?" in a few words. Mark any where the only answer is a deadline they made up.
+
+</div>
 
 ## 3. The enthymeme: the argument with a missing step
 
@@ -41,6 +70,12 @@ Why it works: **people trust conclusions they help build.** A stated premise inv
 
 How to defend: **say the missing premise out loud.** "This message is from my bank" hides the real premise, "anything that looks like it's from my bank is from my bank," which you know is false.
 
+<div class="apply">
+
+**Apply it now (5 minutes).** Find one slogan or ad line that is an enthymeme (a question or claim that only works if you fill in a step). Write out the missing premise in full. Is it true?
+
+</div>
+
 ## 4. Three settings for persuasion
 
 Aristotle sorted speeches by what they ask the audience to judge.
@@ -52,6 +87,25 @@ Aristotle sorted speeches by what they ask the audience to judge.
 | **Ceremonial** (epideictic) | Present | Who or what deserves praise or blame? | Eulogies, awards, mission statements, testimonials |
 
 Scams usually blend genres. A Ponzi pitch opens with ceremonial praise of the founder (the genius, the philanthropist), then turns deliberative ("get in before the next round closes").
+
+<div class="apply">
+
+**Apply it now (3 minutes).** Next time you see a pitch (an investment ad, a fundraising email, a product launch), label each part: ceremonial praise, judicial blame, or a deliberative "do this next." Notice where it switches from praising to asking.
+
+</div>
+
+<div class="cx" data-kind="quiz"><pre class="cx-src">? Which proof is a scammer using when they open with a calm voice, a title and hold music?
++ Ethos :: Ethos is the character a speaker shows while speaking. That first minute is built to show competence and trustworthiness.
+- Pathos :: Pathos is the audience's emotions. The calm voice is there to build trust in the speaker.
+- Logos :: Logos is reasons and evidence. Nothing here is an argument.
+? "You care about your family, don't you?" What's the hidden premise?
+- That you have a family :: That's stated in the question. The persuasive step is the one left out.
++ That people who care about their families buy this :: The enthymeme leaves that step for you to supply, so the conclusion feels like your own idea.
+- That the speaker cares about you :: That's ethos, not the missing premise.
+? An offer promises 3% a week. About how much is that over a year, compounded?
+- 36% :: That adds 3% twelve times. There are 52 weeks, and the gains compound.
+- 156% :: That's 3% × 52 without compounding.
++ About 365% :: 1.03 to the 52nd power is about 4.65, so the money would grow by about 365%. No legitimate strategy sustains that.</pre></div>
 
 ## Practice reps
 

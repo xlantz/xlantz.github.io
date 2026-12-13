@@ -18,6 +18,7 @@ const mod = modules.find((m) => m.lessons.some((l) => l.id === lesson.id))!;
 const checkout = site.course.checkoutUrl as string;
 ---
 <Base title={`${page.data.title} · ${course.title}`} description={page.data.summary}>
+  <link slot="head" rel="stylesheet" href="/course/course-interactive.css" />
   <article class="narrow lesson">
     <p class="eyebrow"><a href="/course/">{course.title}</a> · Lesson {lesson.id} · Module {mod.number}: {mod.title}</p>
     <h1>{page.data.title}</h1>
@@ -35,6 +36,7 @@ const checkout = site.course.checkoutUrl as string;
         : <><p>The full course is being written. Join the waitlist and you'll hear the day it opens.</p><CourseWaitlist id="lesson-waitlist" /></>}
     </aside>
   </article>
+  <script is:inline src="/course/course-interactive.js" defer></script>
 </Base>
 <style>
   .lesson { padding-top: 32px; }

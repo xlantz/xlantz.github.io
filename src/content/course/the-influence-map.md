@@ -14,6 +14,19 @@ summary: 'Before you can study persuasion, you need to sort it. Learn to label a
 
 Reading the Truth test correctly: it asks whether anything is false or misleading, not whether proof is attached. A message with no evidence is weak, not dishonest. It fails Truth only when a claim is false, or when what's left out makes the picture false (a lottery ad that shows winners but hides the odds).
 
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: flow
+title: Three tests for any message
+- Truth :: Is anything false, or left out so the picture becomes false?
+- Transparency :: Can you see who is really speaking and what they want?
+- Consent :: Are you free to think it over and say no?
+caption: A message that passes all three is honest persuasion, even when it is one-sided. A message that fails any one deserves a closer look.</pre></div>
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Open your messages, email or social feed and find the last thing that asked you to buy, click, sign or believe something. Run it through the three tests. Write one line per test: pass, fail, or can't tell, and why.
+
+</div>
+
 ## 2. The five forms of influence
 
 Education and honest persuasion respect the listener. Propaganda can go either way. Manipulation and coercion work against them.
@@ -33,6 +46,23 @@ Education and honest persuasion respect the listener. Propaganda can go either w
 
 The question is ancient. In Plato's *Gorgias*, Socrates argues that rhetoric producing belief without knowledge is a knack for flattery, not a craft. Gorgias replies that rhetoric is a neutral power, like boxing, and the blame belongs to whoever misuses it. You'll take a side by the end of the course.
 
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: spectrum
+title: The five forms of influence
+left: Respects the listener
+right: Works against the listener
+- Education :: aims at understanding
+- Persuasion :: aims at a choice, honestly
+- Propaganda :: organized, mass, one-sided
+- Manipulation :: works by what's hidden
+- Coercion :: works by threat
+caption: Propaganda sits in the middle because it can be true or false. What defines it is that it is organized, aimed at a mass audience and one-sided.</pre></div>
+
+<div class="apply">
+
+**Apply it now (10 minutes).** Find one example of each of the five forms from your own week: something that taught you, something that persuaded you, something one-sided aimed at a mass audience, something that worked by hiding a fact, and a threat (even a mild one, like a late fee). Use the "would it stop working if I understood it?" test on the one you think is manipulation.
+
+</div>
+
 ## 3. Lasswell's five questions
 
 In 1948 the political scientist Harold Lasswell boiled any act of communication down to five questions: who says what, in which channel, to whom, with what effect. They remain the best first cut for analyzing a message.
@@ -46,6 +76,20 @@ In 1948 the political scientist Harold Lasswell boiled any act of communication 
 | With what **effect** | The intended result | A wire transfer that can't be reversed |
 
 The most revealing row is often Who: when the real and apparent senders differ, transparency has already failed.
+
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: flow
+title: Lasswell's five questions
+- Who :: the real sender and the apparent one
+- Says what :: the claim and the request
+- In which channel :: and why that channel
+- To whom :: and why them
+- With what effect :: the result they want</pre></div>
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Take one ad or sponsored post you saw today and fill in the five questions in a note on your phone. Spend the most time on Who: is the apparent sender the same as the real one?
+
+</div>
 
 ## 4. Measuring persuasion
 
@@ -67,6 +111,33 @@ Effect of the ad = 20 − 6 = **14 points**. Without the control group you'd hav
 1. Change, in E2: `=D2-C2`, filled down.
 2. Each group's average, computed separately: `=AVERAGEIF(B:B,"video",E:E)` and `=AVERAGEIF(B:B,"control",E:E)`. Never divide by the total number of people across both groups; that blends them together.
 3. Effect: the treated group's average minus the control group's average.
+
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: bars
+title: The worked example: why you need a control group
+max: 25
+- Heard the ad: change in belief :: 20 :: +20 points
+- Didn't hear it: change anyway :: 6 :: +6 points
+- Effect of the ad (20 − 6) :: 14 :: 14 points
+caption: Six of the 20 points would have happened without the ad. Credit only the difference.</pre></div>
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Find a headline or ad that claims something "works" (a diet, an app, a training course). Ask: compared with what? Write down whether it had a control group, and if not, what else could explain the change.
+
+</div>
+
+<div class="cx" data-kind="quiz"><pre class="cx-src">? A message gives no evidence for its claim. Which test does it fail?
+- Truth :: Truth asks whether something is false or misleading. Missing evidence makes a message weak, not dishonest.
+- Transparency :: Transparency is about who is speaking and what they want, not about evidence.
++ None, on that fact alone :: A message with no evidence is weak, not dishonest. It fails Truth only if a claim is false or an omission makes the picture false.
+? A shopping site shows a countdown timer that resets every time you reload the page. What form of influence is it?
+- Honest persuasion :: A real deadline would be honest persuasion. This one is fake.
++ Manipulation :: It only works while you don't know the timer is fake. That is the test for manipulation.
+- Coercion :: Coercion uses a threat or force. A fake timer works by hiding the truth.
+? A survey finds belief rose 20 points among people who saw a campaign and 6 points among people who didn't. What was the campaign's effect?
+- 20 points :: That counts the 6 points that would have happened anyway.
++ 14 points :: Effect = change in the group that saw it minus change in the control group: 20 − 6.
+- 26 points :: The control group's change is subtracted, not added.</pre></div>
 
 ## Practice reps
 

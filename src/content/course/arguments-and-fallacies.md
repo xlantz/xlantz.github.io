@@ -23,6 +23,22 @@ The warrant is where most bad arguments hide. Ads give you data and claim and le
 
 A strong argument has a qualifier and a rebuttal. "This will likely cut your costs by 10% to 20%, unless your volume drops" is more honest than "this will save you money," and it's more persuasive to careful listeners.
 
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: flow
+title: Toulmin's six parts, using the supplement ad
+- Data :: "1,000 mg of vitamin C"
+- Warrant :: (unstated) more vitamin C means fewer illnesses
+- Backing :: missing: research shows small effects at best
+- Qualifier :: missing: "will," not "may"
+- Rebuttal :: missing
+- Claim :: take this to avoid getting sick
+caption: Most ads show you only the first and last boxes. Write out the warrant and ask who has backed it.</pre></div>
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Pick a product claim from any packaging near you (a cereal box, a supplement, a cleaning spray). Write out its claim, data and warrant. Then look for a qualifier and a rebuttal. Most packaging has neither.
+
+</div>
+
 ## 2. Stasis: where is the disagreement?
 
 Roman teachers of rhetoric, building on the Greek rhetorician Hermagoras, taught students to find the *stasis*, the point where a dispute really stands. There are four.
@@ -35,6 +51,20 @@ Roman teachers of rhetoric, building on the Greek rhetorician Hermagoras, taught
 | **Procedure** | Who decides, and how? | Should regulators, courts or customers deal with it? |
 
 Two people arguing at different stases never meet. One says "MLMs ruin lives" (quality); the other says "my upline really did earn $200,000" (fact). Both can be right. Naming the stasis ends a lot of pointless arguing, and it shows you when someone is changing the subject. A scammer caught on a fact ("you said returns were guaranteed") will often jump to quality ("you're being so negative") or procedure ("let's take this offline").
+
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: flow
+title: The four stases, in order
+- Fact :: Did it happen?
+- Definition :: What do we call it?
+- Quality :: How serious is it?
+- Procedure :: Who decides, and how?
+caption: When someone is losing on fact, watch for a jump to quality ("you're so negative") or procedure ("let's take this offline").</pre></div>
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Find a heated comment thread or a family argument you've had recently. For each side, name its stasis: fact, definition, quality or procedure. Were they even arguing about the same thing?
+
+</div>
 
 ## 3. Fallacies that do the most damage
 
@@ -59,6 +89,31 @@ Knowing the names doesn't make you immune. Three reasons:
 1. **Many "fallacies" are useful shortcuts.** Trusting experts and following what others do are usually reasonable. Appeal to authority is only a fallacy when the authority is fake, off-topic, or outweighed by evidence. Scammers exploit good shortcuts, not stupid ones.
 2. **They're fast and you're busy.** Spotting a fallacy takes effort. Under time pressure, people go with the cue (Lesson 2.1 covers why).
 3. **Accusing someone of a fallacy can itself be a dodge.** Shouting "ad hominem!" at fair criticism of a seller's track record is its own error. A person's track record is relevant evidence when you're deciding whether to trust their claims.
+
+<div class="cx" data-kind="spot"><pre class="cx-src">title: Facebook post
+from: Shared by a friend
+task: Tap each phrase that uses a fallacy from the table. Then press Check.
+Six months ago I was broke. [[Then I joined the team and my life changed.|Post hoc: the change came after joining, so joining gets the credit]] [[Over 40,000 people are already earning with us!|Bandwagon: popularity as proof]] [[You can keep scraping by, or you can take control.|False dilemma: only two options]] [[The haters say it's a pyramid scheme, but they're just jealous.|Ad hominem: attacks critics instead of answering them]] [[Look at Jen, who just bought a new car!|Survivorship: shows one winner, hides the rest]] Message me before spots fill up.
+note: A made-up post built on common recruiting patterns. The last line also adds manufactured scarcity, which Lesson 2.2 covers.</pre></div>
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Scroll your feed for five minutes and screenshot two posts that use a fallacy from the table. Name the fallacy. Then ask whether it is really a fallacy here, or a reasonable shortcut (a real expert, a fair point about someone's record).
+
+</div>
+
+<div class="cx" data-kind="quiz"><pre class="cx-src">? An ad says "Contains 1,000 mg of vitamin C, so it will boost your immunity." Where is the weak point?
+- The data :: The data (1,000 mg) is probably true.
++ The warrant :: The unstated step, "more vitamin C means fewer illnesses," is the part the research doesn't back.
+- The claim :: The claim is weak because of the warrant. The warrant is where the argument breaks.
+? One person says "MLMs ruin lives." Another says "My upline really earned $200,000." Which stases are they arguing at?
++ Quality and fact :: The first is about how good or bad MLMs are; the second is about whether something happened. Both can be true.
+- Both at fact :: "Ruin lives" is a judgment of how serious something is, which is quality.
+- Definition and procedure :: Neither is about what to call MLMs or who should decide.
+? A seller says "Don't trust that review site. They were sued for fraud last year." Is that an ad hominem fallacy?
+- Yes, it attacks the source :: Not every attack on a source is a fallacy. A track record of fraud is relevant evidence about trust.
++ Not necessarily: a source's track record is fair evidence :: Ad hominem is only a fallacy when the attack has nothing to do with whether the claim is true. Do check whether the lawsuit is real.
+- Yes, any criticism of a person is ad hominem :: That's the mistake the lesson warns about: shouting "ad hominem" at fair criticism is its own dodge.</pre></div>
 
 ## Practice reps
 
@@ -125,6 +180,24 @@ Name the fallacy in each line. Then say whether the underlying shortcut is ever 
 - **Stopping at the name.** "That's a straw man" is the start of an analysis, not the end. Say what the real position is.
 - **Treating every appeal to authority as a fallacy.** Ask whether the authority is real, relevant and not outweighed.
 - **Forgetting the warrant.** If you can't write it in one sentence, the argument may not have one.
+
+## Module 1 field task
+
+<div class="field">
+
+**Field task: one week, one message a day (about 15 minutes a day).**
+
+Every day for a week, save one persuasive message you actually received: an ad, a text, a sales email, a post, a political flyer. For each one, write a short case note:
+
+1. **Three tests:** truth, transparency, consent. Pass, fail or can't tell.
+2. **Form:** education, persuasion, propaganda, manipulation or coercion.
+3. **Lasswell:** who (real and apparent), what, channel, to whom, effect.
+4. **Proofs:** the ethos, pathos and logos, and the missing premise if there is one.
+5. **Argument:** the warrant, and any fallacy.
+
+At the end of the week, look across your seven notes. Which tactic showed up most? Which message was the most honest? Keep these notes: the capstone in Lesson 8.5 builds on this habit.
+
+</div>
 
 ## Sources
 

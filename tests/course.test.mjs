@@ -54,3 +54,18 @@ test('no personal course details leak onto the course pages', () => {
   for (const p of ['course/index.html', 'course/the-influence-map/index.html', 'course/aristotles-toolkit/index.html', 'course/arguments-and-fallacies/index.html', 'course/the-con-step-by-step/index.html'])
     assert.doesNotMatch(read(p), /CFO|MBA|Polish|claude\.ai|Anki|your mission/i, p);
 });
+
+test('free lessons carry interactive pieces, apply-it-now tasks and the script that runs them', () => {
+  assert.ok(exists('course/course-interactive.js'), 'script is published');
+  assert.ok(exists('course/course-interactive.css'), 'styles are published');
+  for (const slug of ['the-influence-map', 'aristotles-toolkit', 'arguments-and-fallacies', 'the-con-step-by-step']) {
+    const h = read(`course/${slug}/index.html`);
+    assert.match(h, /<div class="cx" data-kind="quiz"><pre class="cx-src">\? /, `${slug}: quiz block`);
+    assert.match(h, /data-kind="diagram"/, `${slug}: diagram`);
+    assert.match(h, /<div class="apply">[\s\S]*?Apply it now/, `${slug}: apply-it-now task`);
+    assert.match(h, /src="\/course\/course-interactive\.js"/, `${slug}: script`);
+    assert.match(h, /href="\/course\/course-interactive\.css"/, `${slug}: styles`);
+    assert.doesNotMatch(h, /<pre[^>]*data-language="(quiz|spot|diagram|widget)"/, `${slug}: no raw code blocks`);
+  }
+  assert.match(read('course/arguments-and-fallacies/index.html'), /Module 1 field task/);
+});

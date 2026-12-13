@@ -27,6 +27,26 @@ In *The Confidence Game* (2016), the psychologist and writer Maria Konnikova org
 | **The blow-off** | The con artist disappears or cools the mark out | The "friend" stops replying; the site goes offline |
 | **The fix** | Keeping the mark from going to the authorities | Shame, or a follow-up "recovery service" that's run by the same criminals |
 
+<div class="cx" data-kind="diagram"><pre class="cx-src">type: flow
+title: The stages of a con
+- Put-up :: choose the mark
+- Play :: build trust
+- Rope :: introduce the opportunity
+- Tale :: explain why it's real
+- Convincer :: a small, real win
+- Breakdown :: losses, and "add more"
+- Send :: ask for much more
+- Touch :: the big take
+- Blow-off :: disappear
+- Fix :: keep the mark quiet
+caption: Stage names as used by Maria Konnikova in The Confidence Game (2016), drawn from con artists' own terms.</pre></div>
+
+<div class="apply">
+
+**Apply it now (10 minutes).** Search the news for "pig butchering" or "romance scam" and open one recent victim's story. Label the stages you can see. Which stage took the longest?
+
+</div>
+
 ## 3. Why each stage works
 
 You've met the psychology in earlier lessons. The con strings it together.
@@ -42,6 +62,18 @@ You've met the psychology in earlier lessons. The con strings it together.
 
 The convincer deserves special attention. It's the stage where a cautious person gets converted. Most people's skepticism asks, "Is this real?" The convincer answers, "Yes, you saw it yourself." That makes the moment right after a doubt has been answered one of the most dangerous in the whole sequence.
 
+<div class="cx" data-kind="spot"><pre class="cx-src">title: WhatsApp chat, a few weeks in
+from: "Anna ❤️"
+task: Tap each message that does the work of a specific stage, from the play to the touch. Then press Check.
+[[Good morning, sunshine! Did you sleep well? I dreamed about our trip 😊|The play: daily warmth that builds trust]] [[My uncle taught me a gold trading strategy. Want me to show you?|The rope: introduces the opportunity]] [[It's a licensed platform in Singapore, with AI risk control, see the charts.|The tale: why it's legitimate]] [[See? You made $420 and withdrew $100 to your bank. It works!|The convincer: a small, real win]] [[Gold dipped, but this is the best time to add more, everyone is buying.|The breakdown: losses become a reason to add more]] [[The platform needs a 20% tax payment before you can withdraw your $86,000.|The touch: a fee to release money that's already gone]]
+note: A made-up chat built on the pattern the FBI and FTC describe for relationship-investment scams.</pre></div>
+
+<div class="apply">
+
+**Apply it now (3 minutes).** Write down, in one sentence, the rule you'll use the next time a small withdrawal or payout "proves" something works. this lesson's version: a small successful withdrawal is no evidence about a large one.
+
+</div>
+
 ## 4. Breaking the sequence
 
 Each stage has a matching defense.
@@ -55,6 +87,25 @@ Each stage has a matching defense.
 | Breakdown and send | Set a hard limit in advance; never borrow to invest |
 | Touch | A fee to withdraw your own money means the money is gone. Stop paying |
 | Blow-off and fix | Report it (in the US: the FBI's IC3 and the FTC; elsewhere, your national fraud reporting service). Ignore anyone offering to recover funds for a fee |
+
+<div class="apply">
+
+**Apply it now (5 minutes).** Pick the stage where you personally would be most vulnerable (lonely, grieving, curious about investing, stressed about money). Write one rule that breaks the sequence at that stage, and tell one person about it.
+
+</div>
+
+<div class="cx" data-kind="quiz"><pre class="cx-src">? A new online friend's trading site lets you withdraw $300 after you deposit $2,000. Which stage is that?
++ The convincer :: A small, real win that answers "is this real?" with "you saw it yourself."
+- The touch :: The touch is the big take, later.
+- The tale :: The tale is the story of why it's legitimate.
+? The platform freezes and asks for a fee to release your balance. What should you do?
+- Pay it, since you'll get much more back :: A fee to withdraw your own money means the money is already gone.
++ Stop paying and report it :: Paying more only feeds the touch.
+- Ask for a smaller fee :: Negotiating keeps you in the con.
+? A "fund recovery attorney" contacts you after a scam and asks for a fee up front. What is it most likely to be?
+- Real help :: Legitimate help doesn't cold-contact victims and charge up front.
++ The fix, and a second scam :: Recovery scams target past victims, sometimes run by the same group.
+- A government program :: Government agencies don't charge to recover funds.</pre></div>
 
 ## Practice reps
 

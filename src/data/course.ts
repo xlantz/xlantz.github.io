@@ -133,6 +133,7 @@ export const tiers = {
     includes: [
       `Module 1 in full (${modules[0].lessons.length} lessons)`,
       'Lesson 6.1, a sample of the scam case files',
+      'Quick checks, diagrams and "apply it now" tasks in every free lesson',
       'Practice reps with answer keys for every free lesson',
       'The full syllabus and reading list',
     ],
@@ -141,7 +142,8 @@ export const tiers = {
     name: 'Full course',
     includes: [
       `All ${allLessons.length} lessons across ${modules.length} modules`,
-      'Practice reps with answer keys for every lesson',
+      'Practice reps, quick checks and calculators for every lesson',
+      'A real-world field task at the end of each module',
       'A printable workbook and the data files for the number reps',
       'The capstone: take apart a real scam, start to finish',
     ],
