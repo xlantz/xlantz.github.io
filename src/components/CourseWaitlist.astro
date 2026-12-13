@@ -1,0 +1,19 @@
+---
+import { site } from '../site.config';
+interface Props { id?: string }
+const { id = 'course-waitlist' } = Astro.props;
+---
+<div class="signup">
+  <form action={site.newsletter.formAction} method="post" target="_blank" class="form">
+    <label for={`${id}-email`} class="sr-only">Email address</label>
+    <input id={`${id}-email`} type="email" name="email" required placeholder="Your email" autocomplete="email" />
+    <input type="hidden" name="tag" value="course-waitlist" />
+    <button type="submit" class="btn">Join the waitlist</button>
+  </form>
+  <p class="fine">One email when the full course opens. Unsubscribe anytime.</p>
+</div>
+<style>
+  .form { display: flex; flex-wrap: wrap; gap: 12px; }
+  .form input[type='email'] { flex: 1 1 240px; min-height: 48px; padding: 0 16px; border: 1px solid #c9bfb1; border-radius: 6px; font: inherit; background: var(--card); }
+  .fine { margin: 10px 0 0; font-size: 14px; color: var(--soft); }
+</style>

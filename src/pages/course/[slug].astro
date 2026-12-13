@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SourcesBox from '../../components/SourcesBox.astro';
+import CourseWaitlist from '../../components/CourseWaitlist.astro';
+import { site } from '../../site.config';
+import { course, modules, lessonById } from '../../data/course';
+import { getLessonPages, type LessonPage } from '../../lib/course';
+
+export async function getStaticPaths() {
+  const pages = await getLessonPages();
+  return pages.map((page, i) => ({ params: { slug: page.id }, props: { page, next: pages[i + 1] } }));
+}
+const { page, next } = Astro.props as { page: LessonPage; next?: LessonPage };
+const { Content } = await render(page);
+const lesson = lessonById(page.data.lesson)!;
+const mod = modules.find((m) => m.lessons.some((l) => l.id === lesson.id))!;
+const checkout = site.course.checkoutUrl as string;
+---
+<Base title={`${page.data.title} · ${course.title}`} description={page.data.summary}>
+  <article class="narrow lesson">
+    <p class="eyebrow"><a href="/course/">{course.title}</a> · Lesson {lesson.id} · Module {mod.number}: {mod.title}</p>
+    <h1>{page.data.title}</h1>
+    <p class="summary">{page.data.summary}</p>
+    <div class="prose"><Content /></div>
+    {page.data.sources && page.data.sources.length > 0 && <SourcesBox sources={page.data.sources} />}
+    <nav class="after" aria-label="Course">
+      {next && <a class="btn" href={`/course/${next.id}/`}>Next free lesson: {next.data.title}</a>}
+      <a class="btn btn-ghost" href="/course/#syllabus">See the full syllabus</a>
+    </nav>
+    <aside class="more">
+      <h2>Want the rest?</h2>
+      {checkout
+        ? <p>The full course has every lesson, rep and answer key. <a href={checkout}>Get the full course</a>.</p>
+        : <><p>The full course is being written. Join the waitlist and you'll hear the day it opens.</p><CourseWaitlist id="lesson-waitlist" /></>}
+    </aside>
+  </article>
+</Base>
+<style>
+  .lesson { padding-top: 32px; }
+  .lesson .eyebrow a { color: inherit; text-decoration: none; }
+  .lesson h1 { font-size: 44px; margin: 10px 0 8px; }
+  .summary { color: var(--muted); font-size: 19px; margin: 0 0 28px; }
+  .after { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0; }
+  .more { margin: 40px 0; padding: 28px; background: var(--band); border-radius: 10px; }
+  .more h2 { font-size: 26px; margin-bottom: 8px; }
+  .more p { color: var(--muted); }
+  @media (max-width: 720px) { .lesson h1 { font-size: 34px; } }
+</style>

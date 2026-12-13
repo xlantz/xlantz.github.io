@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import CourseWaitlist from '../../components/CourseWaitlist.astro';
+import { site } from '../../site.config';
+import { course, modules, tiers, allLessons } from '../../data/course';
+import { getLessonPages } from '../../lib/course';
+
+const pages = await getLessonPages();
+const pageFor = (id: string) => pages.find((p) => p.data.lesson === id);
+const firstLesson = pages[0];
+const checkout = site.course.checkoutUrl as string;
+const price = site.course.price as string;
+---
+<Base title="Course" description={`${course.title}: ${course.subtitle}. Start free.`}>
+  <section class="wrap hero">
+    <p class="eyebrow">The course</p>
+    <h1>{course.title}</h1>
+    <p class="sub">{course.subtitle}.</p>
+    <p class="lede">Every scam, sales pitch, cult recruiter and propaganda poster runs on the same few moves. This course teaches you to see them: the psychology underneath, the language that carries them, and the numbers that show whether they work. It's built on research and primary sources, and every claim comes with its source.</p>
+    <p class="meta">{allLessons.length} lessons in {modules.length} modules. {course.pace}</p>
+    {firstLesson && <a class="btn" href={`/course/${firstLesson.id}/`}>Start the free lessons</a>}
+  </section>
+
+  <section class="wrap tiers grid-2">
+    <article class="tier">
+      <p class="eyebrow">{tiers.free.name}</p>
+      <h2>Start here</h2>
+      <ul>{tiers.free.includes.map((i) => <li>{i}</li>)}</ul>
+      {firstLesson && <a class="btn btn-ghost" href={`/course/${firstLesson.id}/`}>Read lesson 1</a>}
+    </article>
+    <article class="tier paid">
+      <p class="eyebrow">{tiers.paid.name}{price && ` · ${price}`}</p>
+      <h2>The whole course</h2>
+      <ul>{tiers.paid.includes.map((i) => <li>{i}</li>)}</ul>
+      {checkout
+        ? <a class="btn" href={checkout}>Get the full course</a>
+        : <><p class="soon">The full course is being written. Join the waitlist and you'll hear the day it opens.</p><CourseWaitlist /></>}
+    </article>
+  </section>
+
+  <section class="wrap syllabus" id="syllabus">
+    <h2>Syllabus</h2>
+    {modules.map((m) => (
+      <div class="module">
+        <h3><span class="num">Module {m.number}</span> {m.title}</h3>
+        <p class="blurb">{m.blurb}</p>
+        <ol>
+          {m.lessons.map((l) => {
+            const page = pageFor(l.id);
+            return (
+              <li>
+                <span class="id">{l.id}</span>
+                <div>
+                  <strong>{page ? <a href={`/course/${page.id}/`}>{l.title}</a> : l.title}</strong>
+                  {l.tier === 'free' ? <span class="tag free">Free</span> : <span class="tag">Full course</span>}
+                  {l.tier === 'free' && !page && <span class="tag soon-tag">Coming soon</span>}
+                  <p>{l.summary}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))}
+  </section>
+</Base>
+<style>
+  .hero { padding-top: 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; max-width: 820px; margin-left: auto; margin-right: auto; }
+  .hero p { margin: 0; }
+  h1 { font-size: 48px; }
+  .sub { font-size: 20px; color: var(--rust); font-style: italic; }
+  .meta { color: var(--soft); font-size: 15px; }
+  .tiers { margin-top: 48px; }
+  .tier { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 28px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
+  .tier.paid { border-color: var(--accent); }
+  .tier h2 { font-size: 26px; }
+  .tier ul { margin: 0; padding-left: 20px; }
+  .tier .signup, .tier .soon { width: 100%; margin: 0; color: var(--muted); }
+  .syllabus { margin-top: 56px; max-width: 820px; }
+  .syllabus > h2 { font-size: 34px; margin-bottom: 8px; }
+  .module { margin-top: 36px; }
+  .module h3 { font-size: 24px; }
+  .num { display: block; font-family: var(--sans); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); font-weight: 600; }
+  .blurb { color: var(--muted); margin: 4px 0 12px; }
+  .module ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .module li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .module li p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .id { flex: 0 0 34px; color: var(--soft); font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .tag { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--soft); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; vertical-align: 2px; }
+  .tag.free { color: var(--accent); }
+  .tag.soon-tag { color: var(--rust); }
+  @media (max-width: 720px) { h1 { font-size: 36px; } }
+</style>

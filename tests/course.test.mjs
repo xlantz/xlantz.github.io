@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { read, exists, src } from './helpers.mjs';
+
+test('Course is in the main nav on every page', () => {
+  for (const p of ['index.html', 'book/index.html', 'course/index.html'])
+    assert.match(read(p), /<nav aria-label="Main"[^>]*>[\s\S]*?href="\/course\/"[^>]*>Course</, p);
+});
+
+test('course page shows both tiers and the whole syllabus', () => {
+  const h = read('course/index.html');
+  assert.match(h, /<h1[^>]*>The Persuasion Course<\/h1>/);
+  assert.match(h, /Start here/);
+  assert.match(h, /The whole course/);
+  for (let m = 1; m <= 8; m++) assert.ok(h.includes(`Module ${m}`), `module ${m}`);
+  assert.ok(h.includes('href="/course/the-influence-map/"'), 'links the free lesson');
+});
+
+test('with no checkout link, the paid tier offers a waitlist, not a buy button', () => {
+  const h = read('course/index.html');
+  assert.match(h, /name="tag" value="course-waitlist"/);
+  assert.doesNotMatch(h, /Get the full course/);
+});
+
+test('free lesson page renders with reps, answers and a way back', () => {
+  assert.ok(exists('course/the-influence-map/index.html'));
+  const h = read('course/the-influence-map/index.html');
+  assert.match(h, /<h1[^>]*>The influence map<\/h1>/);
+  assert.match(h, /<details>/);
+  assert.match(h, /27\.5 points/);
+  assert.ok(h.includes('href="/course/#syllabus"'));
+});
+
+test('only free lessons live in the public repo', () => {
+  const data = src('src/data/course.ts');
+  for (const f of readdirSync(new URL('../src/content/course/', import.meta.url)).filter((f) => f.endsWith('.md') && !f.startsWith('_'))) {
+    const id = src(`src/content/course/${f}`).match(/^lesson:\s*'([\d.]+)'/m)[1];
+    const row = data.match(new RegExp(`id: '${id.replace('.', '\\.')}'[^\\n]*tier: '(free|paid)'`));
+    assert.equal(row && row[1], 'free', `${f} (lesson ${id}) must be a free lesson`);
+  }
+});
+
+test('no personal course details leak onto the course pages', () => {
+  for (const p of ['course/index.html', 'course/the-influence-map/index.html'])
+    assert.doesNotMatch(read(p), /CFO|MBA|Polish|claude\.ai|Anki|your mission/i, p);
+});
