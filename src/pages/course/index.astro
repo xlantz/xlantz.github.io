@@ -16,7 +16,7 @@ const price = site.course.price as string;
     <p class="eyebrow">The course</p>
     <h1>{course.title}</h1>
     <p class="sub">{course.subtitle}.</p>
-    <p class="lede">Every scam, sales pitch, cult recruiter and propaganda poster runs on the same few moves. This course teaches you to see them: the psychology underneath, the language that carries them, and the numbers that show whether they work. It's built on research and primary sources, and every claim comes with its source.</p>
+    <p class="lede">Every scam, sales pitch, cult recruiter and propaganda poster runs on the same few moves. This course teaches you to see them: the psychology underneath, the language that carries them, and the numbers that show whether they work. It's built on research and primary sources, and every lesson lists its sources.</p>
     <p class="meta">{allLessons.length} lessons in {modules.length} modules. {course.pace}</p>
     {firstLesson && <a class="btn" href={`/course/${firstLesson.id}/`}>Start the free lessons</a>}
   </section>
@@ -34,7 +34,7 @@ const price = site.course.price as string;
       <ul>{tiers.paid.includes.map((i) => <li>{i}</li>)}</ul>
       {checkout
         ? <a class="btn" href={checkout}>Get the full course</a>
-        : <><p class="soon">The full course is being written. Join the waitlist and you'll hear the day it opens.</p><CourseWaitlist /></>}
+        : <><p class="soon">The full course opens soon. Join the waitlist and you'll hear the day it does.</p><CourseWaitlist /></>}
     </article>
   </section>
 
@@ -62,6 +62,7 @@ const price = site.course.price as string;
         </ol>
       </div>
     ))}
+    <p class="disclaimer">This course is for education only. It isn't financial, legal or investment advice. Example messages marked as made up are fictional; real cases come from public records and are cited.</p>
   </section>
 </Base>
 <style>
@@ -90,4 +91,5 @@ const price = site.course.price as string;
   .tag.free { color: var(--accent); }
   .tag.soon-tag { color: var(--rust); }
   @media (max-width: 720px) { h1 { font-size: 36px; } }
+  .disclaimer { color: var(--soft); font-size: 14px; margin-top: 32px; }
 </style>

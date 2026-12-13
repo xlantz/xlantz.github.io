@@ -111,9 +111,9 @@ note: A made-up post built on common recruiting patterns. The last line also add
 - Both at fact :: "Ruin lives" is a judgment of how serious something is, which is quality.
 - Definition and procedure :: Neither is about what to call MLMs or who should decide.
 ? A seller says "Don't trust that review site. They were sued for fraud last year." Is that an ad hominem fallacy?
-- Yes, it attacks the source :: Not every attack on a source is a fallacy. A track record of fraud is relevant evidence about trust.
+- Yes: it attacks the site instead of its reviews :: Not every attack on a source is a fallacy. A track record of fraud is relevant evidence about trust.
 + Not necessarily: a source's track record is fair evidence :: Ad hominem is only a fallacy when the attack has nothing to do with whether the claim is true. Do check whether the lawsuit is real.
-- Yes, any criticism of a person is ad hominem :: That's the mistake the lesson warns about: shouting "ad hominem" at fair criticism is its own dodge.</pre></div>
+- Yes: criticizing who made a claim is always ad hominem :: That's the mistake the lesson warns about: shouting "ad hominem" at fair criticism is its own dodge.</pre></div>
 
 ## Practice reps
 

@@ -53,6 +53,16 @@
         cur.opts.push({ ok: m[1] === '+', text: parts[0].trim(), why: (parts[1] || '').trim() });
       }
     });
+    // Shuffle options in a fixed order per question (seeded by its text), so the
+    // right answer's position can't be guessed and stays the same on every visit.
+    qs.forEach(function (q) {
+      var h = 2166136261;
+      for (var c = 0; c < q.q.length; c++) { h ^= q.q.charCodeAt(c); h = Math.imul(h, 16777619) >>> 0; }
+      for (var i = q.opts.length - 1; i > 0; i--) {
+        h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0;
+        var j = h % (i + 1), t = q.opts[i]; q.opts[i] = q.opts[j]; q.opts[j] = t;
+      }
+    });
     var answered = 0, right = 0;
     var box = document.createElement('div');
     box.className = 'cx-quiz';

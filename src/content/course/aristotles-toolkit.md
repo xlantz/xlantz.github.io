@@ -99,9 +99,9 @@ Scams usually blend genres. A Ponzi pitch opens with ceremonial praise of the fo
 - Pathos :: Pathos is the audience's emotions. The calm voice is there to build trust in the speaker.
 - Logos :: Logos is reasons and evidence. Nothing here is an argument.
 ? "You care about your family, don't you?" What's the hidden premise?
-- That you have a family :: That's stated in the question. The persuasive step is the one left out.
+- That your family is in some kind of danger :: Nothing in the line says that. The step left for you to fill in is about buying.
 + That people who care about their families buy this :: The enthymeme leaves that step for you to supply, so the conclusion feels like your own idea.
-- That the speaker cares about you :: That's ethos, not the missing premise.
+- That the speaker shares your family values :: That would be ethos or identification, not the missing premise.
 ? An offer promises 3% a week. About how much is that over a year, compounded?
 - 36% :: That adds 3% twelve times. There are 52 weeks, and the gains compound.
 - 156% :: That's 3% × 52 without compounding.

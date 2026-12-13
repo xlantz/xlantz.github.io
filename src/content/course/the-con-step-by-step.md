@@ -103,9 +103,9 @@ Each stage has a matching defense.
 + Stop paying and report it :: Paying more only feeds the touch.
 - Ask for a smaller fee :: Negotiating keeps you in the con.
 ? A "fund recovery attorney" contacts you after a scam and asks for a fee up front. What is it most likely to be?
-- Real help :: Legitimate help doesn't cold-contact victims and charge up front.
+- Real help from a licensed recovery service :: Legitimate help doesn't cold-contact victims and charge up front.
 + The fix, and a second scam :: Recovery scams target past victims, sometimes run by the same group.
-- A government program :: Government agencies don't charge to recover funds.</pre></div>
+- A government restitution program :: Government agencies don't charge to recover funds.</pre></div>
 
 ## Practice reps
 
