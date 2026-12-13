@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SourcesBox from '../../components/SourcesBox.astro';
+import CourseWaitlist from '../../components/CourseWaitlist.astro';
+import { site } from '../../site.config';
+import { course, modules, lessonById } from '../../data/course';
+import { getLessonPages, type LessonPage } from '../../lib/course';
+
+export async function getStaticPaths() {
+  const pages = await getLessonPages();
+  return pages.map((page, i) => ({ params: { slug: page.id }, props: { page, next: pages[i + 1] } }));
+}
+const { page, next } = Astro.props as { page: LessonPage; next?: LessonPage };
+const { Content } = await render(page);
+const lesson = lessonById(page.data.lesson)!;
+const mod = modules.find((m) => m.lessons.some((l) => l.id === lesson.id))!;
+const checkout = site.course.checkoutUrl as string;
+const pages = await getLessonPages();
+const freeIds = pages.map((p) => p.data.lesson).join(',');
+const freeHrefs = pages.map((p) => `/course/${p.id}/`).join(',');
+---
+<Base title={`${page.data.title} · ${course.title}`} description={page.data.summary}>
+  <link slot="head" rel="stylesheet" href="/course/course-interactive.css" />
+  <article class="narrow lesson">
+    <p class="eyebrow"><a href="/course/">{course.title}</a> · Lesson {lesson.id} · Module {mod.number}: {mod.title}</p>
+    <h1>{page.data.title}</h1>
+    <p class="summary">{page.data.summary}</p>
+    <div class="prose"><Content /></div>
+    {page.data.sources && page.data.sources.length > 0 && <SourcesBox sources={page.data.sources} />}
+    <div class="finish no-print">
+      <button class="btn" type="button" data-done-toggle={lesson.id}>Mark lesson complete</button>
+      <div data-progress data-label="Your progress through the free lessons" data-ids={freeIds} data-hrefs={freeHrefs}></div>
+      <p class="fine">Saved in this browser only.</p>
+    </div>
+    <nav class="after" aria-label="Course">
+      {next && <a class="btn" href={`/course/${next.id}/`}>Next free lesson: {next.data.title}</a>}
+      <a class="btn btn-ghost" href="/course/#syllabus">See the full syllabus</a>
+      <a class="btn btn-ghost" href={`/course/workbook/#wb-${lesson.id.replace('.', '-')}`}>Workbook</a>
+    </nav>
+    <aside class="more">
+      <h2>Want the rest?</h2>
+      {checkout
+        ? <p>The full course has every lesson, rep and answer key. <a href={checkout}>Get the full course</a>.</p>
+        : <><p>The full course opens soon. Join the waitlist and you'll hear the day it does.</p><CourseWaitlist id="lesson-waitlist" /></>}
+    </aside>
+    <p class="disclaimer">This course is for education only. It isn't financial, legal or investment advice. Example messages marked as made up are fictional; real cases come from public records and are cited.</p>
+  </article>
+  <script is:inline src="/course/course-interactive.js" defer></script>
+</Base>
+<style>
+  .lesson { padding-top: 32px; }
+  .lesson .eyebrow a { color: inherit; text-decoration: none; }
+  .lesson h1 { font-size: 44px; margin: 10px 0 8px; }
+  .summary { color: var(--muted); font-size: 19px; margin: 0 0 28px; }
+  .after { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0; }
+  .more { margin: 40px 0; padding: 28px; background: var(--band); border-radius: 10px; }
+  .more h2 { font-size: 26px; margin-bottom: 8px; }
+  .more p { color: var(--muted); }
+  @media (max-width: 720px) { .lesson h1 { font-size: 34px; } }
+  .finish { margin: 36px 0 0; padding: 22px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .finish [data-progress] { width: 100%; margin: 0; }
+  .finish .fine { margin: 0; color: var(--soft); font-size: 14px; }
+  @media print { .finish { display: none; } }
+  .disclaimer { color: var(--soft); font-size: 14px; margin: 0 0 40px; }
+</style>

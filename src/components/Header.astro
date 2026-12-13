@@ -4,6 +4,7 @@ import { getPublishedPosts } from '../lib/posts';
 const showWriting = (await getPublishedPosts()).length > 0;
 const nav = [
   ...(showWriting ? [{ href: '/writing/', label: 'Writing' }] : []),
+  { href: '/course/', label: 'Course' },
   { href: '/book/', label: 'The Book' },
   { href: '/projects/', label: 'Projects' },
   { href: '/work/', label: 'Work' },

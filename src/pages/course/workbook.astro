@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { course } from '../../data/course';
+import { Content } from '../../data/workbook.md';
+---
+<Base title={`Workbook · ${course.title}`} description="Printable workbook pages for the free lessons: every apply-it-now task, practice rep and field task, with room to write.">
+  <link slot="head" rel="stylesheet" href="/course/course-interactive.css" />
+  <article class="narrow lesson workbook">
+    <p class="eyebrow"><a href="/course/">{course.title}</a> · Workbook</p>
+    <h1>The workbook</h1>
+    <p class="summary">Every apply-it-now task, practice rep and field task in one place, with room to write.</p>
+    <div class="tools no-print">
+      <button class="btn" type="button" id="print">Print or save as PDF</button>
+      <a class="btn btn-ghost" href="/course/#syllabus">Back to the syllabus</a>
+    </div>
+    <p class="fine no-print">What you type stays in this browser only. Answer keys stay in the lessons, so you can check yourself after you write.</p>
+    <div class="prose wb"><Content /></div>
+  </article>
+  <script is:inline src="/course/course-interactive.js" defer></script>
+  <script is:inline>
+    document.getElementById('print').addEventListener('click', function () { window.print(); });
+    function wbJump() {
+      var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+      var el = document.getElementById(id); if (!el) return;
+      document.querySelectorAll('.wb-target').forEach(function (x) { x.classList.remove('wb-target'); });
+      el.classList.add('wb-target');
+      setTimeout(function () { el.scrollIntoView({ block: 'start' }); var t = el.querySelector('textarea'); if (t) t.focus({ preventScroll: true }); }, 50);
+    }
+    window.addEventListener('hashchange', wbJump);
+    window.addEventListener('load', wbJump);
+  </script>
+</Base>
+<style>
+  .lesson { padding-top: 32px; }
+  .lesson .eyebrow a { color: inherit; text-decoration: none; }
+  .lesson h1 { font-size: 44px; margin: 10px 0 8px; }
+  .summary { color: var(--muted); font-size: 19px; margin: 0 0 20px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fine { color: var(--soft); font-size: 14px; margin: 12px 0 24px; }
+  @media print {
+    :global(header), :global(footer), :global(nav), .no-print { display: none !important; }
+    :global(body) { background: #fff; color: #000; }
+  }
+</style>

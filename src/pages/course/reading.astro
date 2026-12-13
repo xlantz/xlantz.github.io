@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { course } from '../../data/course';
+import { Content } from '../../data/reading.md';
+---
+<Base title={`Reading list · ${course.title}`} description="Every book, study and report the course cites, grouped by module, with the lessons that use each one.">
+  <article class="narrow lesson reading">
+    <p class="eyebrow"><a href="/course/">{course.title}</a> · Reading list</p>
+    <h1>Reading list</h1>
+    <p class="summary">Every book, study and report the course cites, with the lessons that use it.</p>
+    <div class="tools no-print">
+      <button class="btn" type="button" id="print">Print or save as PDF</button>
+      <a class="btn btn-ghost" href="/course/#syllabus">Back to the syllabus</a>
+    </div>
+    <div class="prose rl"><Content /></div>
+  </article>
+  <script is:inline>document.getElementById('print').addEventListener('click', function () { window.print(); });</script>
+</Base>
+<style>
+  .lesson { padding-top: 32px; }
+  .lesson .eyebrow a { color: inherit; text-decoration: none; }
+  .lesson h1 { font-size: 44px; margin: 10px 0 8px; }
+  .summary { color: var(--muted); font-size: 19px; margin: 0 0 20px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+  .rl :global(li) { margin-bottom: 10px; overflow-wrap: anywhere; }
+  .rl :global(.rl-cite) { display: block; font-size: 14px; color: var(--soft); }
+  .rl :global(.rl-count) { color: var(--muted); }
+  @media (max-width: 720px) { .lesson h1 { font-size: 34px; } }
+  @media print { :global(header), :global(footer), :global(nav), .no-print { display: none !important; } :global(body) { background: #fff; color: #000; } }
+</style>

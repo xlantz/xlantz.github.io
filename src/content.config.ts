@@ -21,4 +21,17 @@ const posts = defineCollection({ loader: glob({ pattern: '**/[^_]*.md', base: '.
 // Test-only posts, used when SITE_FIXTURES=1.
 const fixturePosts = defineCollection({ loader: glob({ pattern: '**/[^_]*.md', base: './tests/fixtures/posts' }), schema });
 
-export const collections = { posts, fixturePosts };
+// Free course lessons only. This repo is public, so paid lessons never go here
+// (src/lib/course.ts stops the build if one does).
+const course = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/course' }),
+  schema: z.object({
+    lesson: z.string(), // matches an id in src/data/course.ts, like "1.1"
+    title: z.string(),
+    summary: z.string(),
+    sources: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, fixturePosts, course };

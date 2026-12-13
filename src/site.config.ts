@@ -22,4 +22,10 @@ export const site = {
     formAction: 'https://buttondown.com/api/emails/embed-subscribe/xlantz',
     freeChapterPath: '/read/ddb03ff552efe741/',
   },
+  course: {
+    // Leave checkoutUrl empty until the paid course is live on the checkout
+    // platform. While it's empty, the Course page shows a waitlist sign-up instead.
+    checkoutUrl: '',
+    price: '',
+  },
 } as const;
