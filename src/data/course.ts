@@ -60,7 +60,7 @@ export const modules: Module[] = [
       { id: '3.2', title: 'Framing and metaphor', tier: 'paid', summary: 'How the same facts, framed two ways, get different answers, and how metaphors quietly decide arguments.' },
       { id: '3.3', title: 'Loaded words and euphemism', tier: 'paid', summary: 'Words that carry a verdict inside them, naming fights, and how regimes rewrite ordinary words.' },
       { id: '3.4', title: 'Story', tier: 'paid', summary: 'Why a narrative can carry a reader past objections they would raise against a plain argument.' },
-      { id: '3.5', title: 'In-group language', tier: 'paid', summary: 'Jargon, chants and thought-terminating clichés: how a group\'s private language builds belonging and shuts down questions.' },
+      { id: '3.5', title: 'In-group language', tier: 'paid', summary: 'Jargon, renamed words and thought-terminating clichés: how a group\'s private language builds belonging and shuts down questions.' },
       { id: '3.6', title: 'Persuasion across languages and cultures', tier: 'paid', summary: 'Politeness, directness and face, and why a pitch that works in one culture can fall flat in another.' },
     ],
   },
