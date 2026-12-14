@@ -3,8 +3,8 @@
 .cx, .apply, .field, .cx-prog { --cx-1: light-dark(#257de0, #338ced); --cx-2: light-dark(#f47230, #e76624); --cx-3: light-dark(#00b894, #00a888);
   --cx-ok: light-dark(#2f6b3a, #8fd19e); --cx-no: light-dark(#a4471f, #e39a72); }
 .cx { margin: 0 0 26px; }
-.cx .cx-src { white-space: pre-wrap; }
-.cx[data-ready] .cx-src { display: none; }
+.cx .cx-src { display: none; }
+.cx:not([data-ready])::before { content: "This interactive part needs JavaScript. Turn it on to use it."; display: block; padding: 14px 18px; border: 1px dashed var(--rule); border-radius: 10px; color: var(--muted); font-size: 15px; }
 .cx .cx-label { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); font-weight: 600; }
 .cx .cx-how { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
 .cx-quiz, .cx-spot, .cx-widget, .cx-fig { margin: 0; padding: 20px 22px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; }
