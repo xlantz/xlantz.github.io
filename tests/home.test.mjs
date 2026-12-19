@@ -6,7 +6,7 @@ const html = () => read('index.html');
 
 test('hero copy is verbatim', () => {
   const h = html();
-  assert.ok(h.includes('Linguist · Author · Student of Biblical Hebrew'));
+  assert.ok(h.includes('Linguist · Author · Finance automation builder'));
   assert.ok(h.includes('How language persuades us, and how to tell when it&#39;s being used against you.') || h.includes("How language persuades us, and how to tell when it's being used against you."));
   assert.ok(h.includes('I read them the way I study scripture: closely, word by word, and in the original language when I can.'));
   assert.match(h, /alex-lanterman\.jpg/);
@@ -18,6 +18,12 @@ test('book band, Hebrew band and signup are present', () => {
   assert.match(h, /Visit the scripture site/);
   assert.ok(h.includes('https://xlantz.github.io/scripture-and-languages/'));
   assert.match(h, /type="email"/);
+});
+
+test('finance, software and AI band links to the work page', () => {
+  const h = html();
+  assert.match(h, /Finance · Software · AI/);
+  assert.match(h, /href="\/work\/"[^>]*>See my work</);
 });
 
 test('nothing unfinished is promised', () => {

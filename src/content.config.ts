@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 const schema = z.object({
   title: z.string(),
   date: z.coerce.date(),
-  shelf: z.enum(['scams', 'persuasion', 'money-belief', 'language']),
+  shelf: z.enum(['scams', 'persuasion', 'money-belief', 'language', 'finance', 'tech']),
   summary: z.string(),
   youtubeId: z.string().optional(),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),

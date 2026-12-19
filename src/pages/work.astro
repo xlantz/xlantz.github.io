@@ -1,25 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
----
-<Base title="Work" description="Alex Lanterman's finance work and background.">
-  <section class="narrow page">
-    <h1>Work</h1>
-    <p class="lead">By day I work in finance at a consumer auto-finance company, where I've spent three years on both the credit-risk side and the financial-operations side. It's where I learned to read the numbers behind a business, and to spot when they don't add up.</p>
 
-    <h2>Making the numbers honest and fast</h2>
-    <p>I've automated 13 finance processes, from daily reconciliations to month-end reporting, using Python, SQL, Excel VBA and small internal web apps. Together they reclaim about 66 hours of manual work a month, a roughly 62% efficiency gain, and they replace error-prone manual entry with clean, auditable processes.</p>
+const stats = [
+  ['12', 'live finance automations'],
+  ['~76', 'hours a month reclaimed'],
+  ['66%', 'efficiency gain'],
+  ['~$49K', 'a year in labor capacity'],
+];
+
+const skills = [
+  ['Finance & accounting', 'Account reconciliation, month-end close, journal entries, general ledger, accruals, internal controls, data validation, budgeting and forecasting, variance analysis, financial modeling, P&L analysis, GAAP, credit risk and delinquency, KPI reporting.'],
+  ['Software & data', 'Python (pandas), Streamlit, SQL (Snowflake, PostgreSQL), Excel (advanced, VBA), Git, unit testing, Oracle ERP, Power BI, Tableau.'],
+  ['AI & systems', 'AI and LLM workflow automation with Claude, process design, financial systems, and coaching teams to use AI in their own work.'],
+];
+---
+<Base title="Work" description="Alex Lanterman builds finance automation with Python, SQL and AI: 12 live automations across daily operations and month-end close.">
+  <section class="narrow page">
+    <p class="eyebrow">Finance automation · AI in finance · Financial systems</p>
+    <h1>Work</h1>
+    <p class="lead">I'm a finance automation analyst in consumer auto finance, with three years across credit risk and financial operations. I own month-end reconciliations and daily cash processing, and I lead my department's automation and AI work. Here I write about where accounting, software and AI meet.</p>
+
+    <ul class="stats" aria-label="Automation results">
+      {stats.map(([n, l]) => <li><strong>{n}</strong><span>{l}</span></li>)}
+    </ul>
+
+    <h2>What I build</h2>
+    <p>I've designed and shipped 12 live automations across daily operations and month-end close: auction and insurance proceeds, transaction labeling, dealer verification, repossession invoices, and reconciliations for loans, interest, fees, recovery and refunds. Together they cut a monthly workload of about 115 hours to about 40.</p>
+    <p>The biggest wins: auction proceeds went from 125 minutes a day to about 8, and transaction labeling from 90 minutes to 40. I work with engineering and product through code review, testing and deployment, and two of my tools now run in production with the product team, which lifts the total efficiency gain to 72%.</p>
+    <p>Every build replaces manual workbook entry with unit-tested processes and an audit trail, so reconciliation becomes review instead of data entry. I also coach my accounting teammates one-on-one on using AI in their own workflows.</p>
+
+    <h2>Skills</h2>
+    <dl class="skills">
+      {skills.map(([t, d]) => <><dt>{t}</dt><dd>{d}</dd></>)}
+    </dl>
 
     <h2>Experience</h2>
     <ul class="roles">
-      <li><strong>Accounting Analyst</strong>, Arivo Acceptance · April 2024 to present</li>
-      <li><strong>Revenue Recovery Specialist</strong>, Arivo Acceptance · November 2023 to April 2024. Managed an $8M auto-loan portfolio and negotiated repayment plans.</li>
-      <li><strong>Marketing, sales and entrepreneurial ventures</strong> · 2016 to 2023. Advised 100+ small businesses on growth and marketing.</li>
+      <li><strong>Accounting Analyst</strong>, Arivo Acceptance · April 2024 to present. Promoted into financial operations; own daily cash and proceeds processing, month-end reconciliations and accruals, and lead the department's automation and AI work.</li>
+      <li><strong>Revenue Recovery Specialist</strong>, Arivo Acceptance · November 2023 to April 2024. Managed an $8M auto-loan portfolio for accounts 1 to 120 days delinquent and negotiated repayment agreements that recovered balances and reduced charge-offs.</li>
+      <li><strong>Marketing, sales and entrepreneurial ventures</strong> · 2016 to 2023. Advised 100+ small businesses on growth strategy and marketing systems; campaigns grew client web traffic 260% and revenue more than 300% in six months.</li>
     </ul>
 
     <h2>Education</h2>
     <ul class="roles">
-      <li>MBA, Finance &amp; Strategy, University of Utah Eccles School of Business (expected 2028)</li>
+      <li>MBA, emphasis in Finance &amp; Information Systems, University of Utah Eccles School of Business (expected 2028)</li>
       <li>BA, Linguistics, Brigham Young University (2023)</li>
       <li>Software Development Certificate, BYU–Idaho (2025)</li>
       <li>Data Analytics Certificate, Google (2024)</li>
@@ -31,14 +56,25 @@ import { site } from '../site.config';
       <li>Eagle Scout</li>
     </ul>
 
-    <p class="more">For my full résumé, connect with me on <a href={site.links.linkedin}>LinkedIn</a>.</p>
+    <h2>Service</h2>
+    <ul class="roles">
+      <li>Full-time service missionary in Poland, 2014 to 2016 (fluent in Polish)</li>
+    </ul>
+
+    <p class="more">See my code on <a href={site.links.github}>GitHub</a>, or connect with me on <a href={site.links.linkedin}>LinkedIn</a> for my full résumé.</p>
   </section>
 </Base>
 <style>
   .page { padding-top: 32px; }
-  h1 { font-size: 48px; margin-bottom: 16px; }
+  h1 { font-size: 48px; margin: 8px 0 16px; }
   h2 { font-size: 26px; margin: 36px 0 10px; }
   .lead { font-size: 19px; color: var(--muted); }
+  .stats { list-style: none; padding: 0; margin: 32px 0 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stats li { padding: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .stats strong { font-family: var(--serif); font-size: 30px; color: var(--accent); line-height: 1.1; }
+  .stats span { font-size: 14px; color: var(--muted); }
+  .skills dt { font-weight: 600; margin-top: 14px; }
+  .skills dd { margin: 4px 0 0; color: var(--muted); }
   .roles { padding-left: 20px; }
   .roles li { margin-bottom: 8px; }
   .more { margin-top: 32px; }
