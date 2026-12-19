@@ -3,7 +3,7 @@
 # Files that start with "_" are never published.
 title: "Your post title"
 date: 2026-12-08
-# One of: scams, persuasion, money-belief, language
+# One of: scams, persuasion, money-belief, language, finance, tech
 shelf: scams
 summary: "One or two sentences that show up in lists and search results."
 # Optional: the part after "v=" in a YouTube link, e.g. dQw4w9WgXcQ

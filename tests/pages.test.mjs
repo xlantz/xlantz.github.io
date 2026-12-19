@@ -22,9 +22,11 @@ test('projects lists the book as finished and three ongoing projects as in progr
 
 test('work page tells the automation story without internals', () => {
   const h = read('work/index.html');
-  assert.match(h, /13 finance processes/);
+  assert.match(h, /12 live automations/);
+  assert.match(h, /Finance &amp; Information Systems/);
+  assert.ok(h.includes('https://github.com/xlantz'));
   assert.ok(h.includes('https://www.linkedin.com/in/alexander-lanterman/'));
-  assert.doesNotMatch(h, /Norman|Snowflake Data Dashboards|loan \d|\.pdf/i);
+  assert.doesNotMatch(h, /Norman|Snowflake Data Dashboards|loan \d|\.pdf|RDN|540\.|@gmail/i);
 });
 
 test('about lists hobbies and instruments as a past interest', () => {

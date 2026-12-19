@@ -1,7 +1,7 @@
 export const site = {
   name: 'Alex Lanterman',
   description:
-    'Alex Lanterman writes and makes videos about linguistics, persuasion, and the scams that run on both.',
+    'Alex Lanterman writes and makes videos about linguistics, persuasion and the scams that run on both, plus finance, accounting, software and AI from his work building finance automation.',
   links: {
     youtube: 'https://www.youtube.com/@xlantzA',
     tiktok: 'https://www.tiktok.com/@xlantz',
