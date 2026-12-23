@@ -6,6 +6,7 @@ import ShelfCards from '../components/ShelfCards.astro';
 import HebrewBand from '../components/HebrewBand.astro';
 import WorkBand from '../components/WorkBand.astro';
 import WorkStats from '../components/WorkStats.astro';
+import NowList from '../components/NowList.astro';
 import LatestList from '../components/LatestList.astro';
 import SignupBlock from '../components/SignupBlock.astro';
 import { getPublishedPosts, getShelvesWithPosts } from '../lib/posts';
@@ -21,6 +22,7 @@ const finance = site.focus === 'finance';
   {finance ? (
     <>
       <section class="wrap"><WorkStats cta /></section>
+      <section class="wrap nowwrap"><NowList /></section>
       {shelves.length > 0 && <ShelfCards shelves={shelves} />}
       {latest.length > 0 && <LatestList posts={latest} />}
       <div class="spacer"></div>
@@ -40,4 +42,5 @@ const finance = site.focus === 'finance';
 </Base>
 <style>
   .spacer { height: 64px; }
+  .nowwrap { margin-top: 56px; }
 </style>

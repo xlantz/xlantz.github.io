@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
 import WorkStats from '../components/WorkStats.astro';
+import NowList from '../components/NowList.astro';
 
 const skills = [
   ['Finance & accounting', 'Account reconciliation, month-end close, journal entries, general ledger, accruals, internal controls, data validation, budgeting and forecasting, variance analysis, financial modeling, P&L analysis, GAAP, credit risk and delinquency, KPI reporting.'],
@@ -16,6 +17,8 @@ const skills = [
     <p class="lead">I'm a finance automation analyst in consumer auto finance, with three years across credit risk and financial operations. I own month-end reconciliations and daily cash processing, and I lead my department's automation and AI work. Here I write about where accounting, software and AI meet.</p>
 
     <div class="statwrap"><WorkStats /></div>
+
+    <div class="nowwrap"><NowList heading="What I'm working on now" /></div>
 
     <h2>What I build</h2>
     <p>I've designed and shipped 12 live automations across daily operations and month-end close: auction and insurance proceeds, transaction labeling, dealer verification, repossession invoices, and reconciliations for loans, interest, fees, recovery and refunds. Together they cut a monthly workload of about 115 hours to about 40.</p>
@@ -36,7 +39,8 @@ const skills = [
 
     <h2>Education</h2>
     <ul class="roles">
-      <li>MBA, emphasis in Finance &amp; Information Systems, University of Utah Eccles School of Business (expected 2028)</li>
+      <li>MBA, emphasis in Finance, with an Information Systems certificate, University of Utah Eccles School of Business (in progress, expected 2028)</li>
+      <li>Financial Modeling &amp; Valuation Analyst (FMVA®), Corporate Finance Institute (in progress)</li>
       <li>BA, Linguistics, Brigham Young University (2023)</li>
       <li>Software Development Certificate, BYU–Idaho (2025)</li>
       <li>Data Analytics Certificate, Google (2024)</li>
@@ -62,6 +66,8 @@ const skills = [
   h2 { font-size: 26px; margin: 36px 0 10px; }
   .lead { font-size: 19px; color: var(--muted); }
   .statwrap { margin: 32px 0 8px; }
+  .nowwrap { margin-top: 40px; }
+  .nowwrap :global(.h) { font-size: 26px; margin-bottom: 14px; }
   .skills dt { font-weight: 600; margin-top: 14px; }
   .skills dd { margin: 4px 0 0; color: var(--muted); }
   .roles { padding-left: 20px; }

@@ -10,6 +10,8 @@ test('finance focus leads the homepage', () => {
   assert.ok(h.includes('Finance systems that do the busywork, so people can do the thinking.'));
   assert.match(h, /href="\/work\/"[^>]*>See my work</);
   assert.ok(h.includes('live finance automations'));
+  for (const t of ['automated month-end close', 'Information Systems certificate', 'FMVA']) assert.ok(h.includes(t), t);
+  assert.equal((h.match(/>In progress</g) || []).length, 3);
   assert.match(h, /alex-lanterman\.jpg/);
   // Language material stays, below the finance content.
   const book = h.indexOf('B0HRNVH5RV');

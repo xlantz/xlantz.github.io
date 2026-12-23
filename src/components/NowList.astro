@@ -1,0 +1,27 @@
+---
+import { NOW } from '../data/work';
+interface Props { heading?: string; level?: 'h2' | 'h3' }
+const { heading = "What I'm working on now", level = 'h2' } = Astro.props;
+const H = level;
+---
+<div class="now">
+  <H class="h">{heading}</H>
+  <div class="items">
+    {NOW.map((n) => (
+      <article class="item">
+        <p class="eyebrow">{n.kind}</p>
+        <h3>{n.title}</h3>
+        <p class="t">{n.text}</p>
+        <span class="tag">In progress</span>
+      </article>
+    ))}
+  </div>
+</div>
+<style>
+  .h { font-size: 32px; margin: 0 0 20px; }
+  .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .item { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px dashed var(--rule); border-radius: 10px; }
+  .item h3 { font-size: 21px; line-height: 1.2; }
+  .t { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .tag { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--rust); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; }
+</style>
