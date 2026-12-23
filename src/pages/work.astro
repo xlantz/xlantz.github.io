@@ -1,13 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
-
-const stats = [
-  ['12', 'live finance automations'],
-  ['~76', 'hours a month reclaimed'],
-  ['66%', 'efficiency gain'],
-  ['~$49K', 'a year in labor capacity'],
-];
+import WorkStats from '../components/WorkStats.astro';
 
 const skills = [
   ['Finance & accounting', 'Account reconciliation, month-end close, journal entries, general ledger, accruals, internal controls, data validation, budgeting and forecasting, variance analysis, financial modeling, P&L analysis, GAAP, credit risk and delinquency, KPI reporting.'],
@@ -21,9 +15,7 @@ const skills = [
     <h1>Work</h1>
     <p class="lead">I'm a finance automation analyst in consumer auto finance, with three years across credit risk and financial operations. I own month-end reconciliations and daily cash processing, and I lead my department's automation and AI work. Here I write about where accounting, software and AI meet.</p>
 
-    <ul class="stats" aria-label="Automation results">
-      {stats.map(([n, l]) => <li><strong>{n}</strong><span>{l}</span></li>)}
-    </ul>
+    <div class="statwrap"><WorkStats /></div>
 
     <h2>What I build</h2>
     <p>I've designed and shipped 12 live automations across daily operations and month-end close: auction and insurance proceeds, transaction labeling, dealer verification, repossession invoices, and reconciliations for loans, interest, fees, recovery and refunds. Together they cut a monthly workload of about 115 hours to about 40.</p>
@@ -69,10 +61,7 @@ const skills = [
   h1 { font-size: 48px; margin: 8px 0 16px; }
   h2 { font-size: 26px; margin: 36px 0 10px; }
   .lead { font-size: 19px; color: var(--muted); }
-  .stats { list-style: none; padding: 0; margin: 32px 0 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-  .stats li { padding: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; gap: 4px; }
-  .stats strong { font-family: var(--serif); font-size: 30px; color: var(--accent); line-height: 1.1; }
-  .stats span { font-size: 14px; color: var(--muted); }
+  .statwrap { margin: 32px 0 8px; }
   .skills dt { font-weight: 600; margin-top: 14px; }
   .skills dd { margin: 4px 0 0; color: var(--muted); }
   .roles { padding-left: 20px; }

@@ -4,26 +4,24 @@ import { read, fixtures, noPosts } from './helpers.mjs';
 
 const html = () => read('index.html');
 
-test('hero copy is verbatim', () => {
+test('finance focus leads the homepage', () => {
   const h = html();
-  assert.ok(h.includes('Linguist · Author · Finance automation builder'));
-  assert.ok(h.includes('How language persuades us, and how to tell when it&#39;s being used against you.') || h.includes("How language persuades us, and how to tell when it's being used against you."));
-  assert.ok(h.includes('I read them the way I study scripture: closely, word by word, and in the original language when I can.'));
+  assert.ok(h.includes('Finance automation · Financial systems · AI'));
+  assert.ok(h.includes('Finance systems that do the busywork, so people can do the thinking.'));
+  assert.match(h, /href="\/work\/"[^>]*>See my work</);
+  assert.ok(h.includes('live finance automations'));
   assert.match(h, /alex-lanterman\.jpg/);
-});
-
-test('book band, Hebrew band and signup are present', () => {
-  const h = html();
-  assert.ok(h.includes('B0HRNVH5RV'));
-  assert.match(h, /Visit the scripture site/);
+  // Language material stays, below the finance content.
+  const book = h.indexOf('B0HRNVH5RV');
+  assert.ok(book > h.indexOf('live finance automations'), 'book band sits below the stats');
+  assert.ok(h.indexOf('Visit the scripture site') > book, 'Hebrew band sits below the book');
   assert.ok(h.includes('https://xlantz.github.io/scripture-and-languages/'));
   assert.match(h, /type="email"/);
 });
 
-test('finance, software and AI band links to the work page', () => {
-  const h = html();
-  assert.match(h, /Finance · Software · AI/);
-  assert.match(h, /href="\/work\/"[^>]*>See my work</);
+test('menu leads with Work', () => {
+  const nav = html().match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.match(nav, /^\s*<a href="\/work\/"/);
 });
 
 test('nothing unfinished is promised', () => {
