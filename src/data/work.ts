@@ -1,10 +1,10 @@
-// Headline numbers from the résumé (Dec 2026). Shown on the Work page and,
+// Headline numbers from Alex's work tracker (Dec 23, 2026). Shown on the Work page and,
 // when the site's focus is 'finance', on the homepage.
 export const WORK_STATS: [string, string][] = [
   ['12', 'live finance automations'],
-  ['~76', 'hours a month reclaimed'],
-  ['66%', 'efficiency gain'],
-  ['~$49K', 'a year in labor capacity'],
+  ['~102', 'hours a month reclaimed'],
+  ['~70%', 'efficiency gain'],
+  ['~$65K', 'a year in labor capacity'],
 ];
 
 // What Alex is working on now. Everything here is unfinished, so it is always

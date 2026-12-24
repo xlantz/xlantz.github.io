@@ -23,6 +23,8 @@ test('projects lists the book as finished and three ongoing projects as in progr
 test('work page tells the automation story without internals', () => {
   const h = read('work/index.html');
   assert.match(h, /12 live automations/);
+  for (const n of ['~102', '~$65K', '~70%']) assert.ok(h.includes(n), n);
+  assert.doesNotMatch(h, /~76|\$49K|66%|72%|115 hours/);
   assert.match(h, /Information Systems certificate/);
   assert.match(h, /FMVA/);
   assert.match(h, /automated month-end close/);
