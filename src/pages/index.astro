@@ -5,6 +5,8 @@ import BookBand from '../components/BookBand.astro';
 import ShelfCards from '../components/ShelfCards.astro';
 import HebrewBand from '../components/HebrewBand.astro';
 import WorkBand from '../components/WorkBand.astro';
+import WorkStats from '../components/WorkStats.astro';
+import NowList from '../components/NowList.astro';
 import LatestList from '../components/LatestList.astro';
 import SignupBlock from '../components/SignupBlock.astro';
 import { getPublishedPosts, getShelvesWithPosts } from '../lib/posts';
@@ -12,13 +14,33 @@ import { site } from '../site.config';
 
 const shelves = await getShelvesWithPosts();
 const latest = (await getPublishedPosts()).slice(0, 3);
+// site.focus decides the order: see src/site.config.ts.
+const finance = site.focus === 'finance';
 ---
 <Base title={site.name}>
   <Hero />
-  <BookBand />
-  <WorkBand />
-  {shelves.length > 0 && <ShelfCards shelves={shelves} />}
-  <HebrewBand />
-  {latest.length > 0 && <LatestList posts={latest} />}
+  {finance ? (
+    <>
+      <section class="wrap"><WorkStats cta /></section>
+      <section class="wrap nowwrap"><NowList /></section>
+      {shelves.length > 0 && <ShelfCards shelves={shelves} />}
+      {latest.length > 0 && <LatestList posts={latest} />}
+      <div class="spacer"></div>
+      <BookBand />
+      <HebrewBand />
+    </>
+  ) : (
+    <>
+      <BookBand />
+      <WorkBand />
+      {shelves.length > 0 && <ShelfCards shelves={shelves} />}
+      <HebrewBand />
+      {latest.length > 0 && <LatestList posts={latest} />}
+    </>
+  )}
   <div class="wrap" id="signup-home"><SignupBlock id="home" /></div>
 </Base>
+<style>
+  .spacer { height: 64px; }
+  .nowwrap { margin-top: 56px; }
+</style>

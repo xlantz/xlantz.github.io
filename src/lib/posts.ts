@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { SHELVES, type Shelf } from '../data/shelves';
+import { site } from '../site.config';
 
 export type Post = CollectionEntry<'posts'> | CollectionEntry<'fixturePosts'>;
 
@@ -34,7 +35,11 @@ function groupSeries(posts: Post[]): Post[] {
 
 export async function getShelvesWithPosts(): Promise<Shelf[]> {
   const posts = await getPublishedPosts();
-  return SHELVES.filter((s) => posts.some((p) => p.data.shelf === s.id));
+  const withPosts = SHELVES.filter((s) => posts.some((p) => p.data.shelf === s.id));
+  // With the finance focus, the finance and tech shelves list first.
+  if (site.focus !== 'finance') return withPosts;
+  const first = (s: Shelf) => (s.id === 'finance' || s.id === 'tech' ? 0 : 1);
+  return [...withPosts].sort((a, b) => first(a) - first(b));
 }
 
 export async function getStartHere(): Promise<Post[]> {

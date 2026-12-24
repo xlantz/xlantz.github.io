@@ -1,0 +1,18 @@
+---
+import { WORK_STATS } from '../data/work';
+interface Props { cta?: boolean }
+const { cta = false } = Astro.props;
+---
+<div class="ws">
+  <ul class="stats" aria-label="Automation results">
+    {WORK_STATS.map(([n, l]) => <li><strong>{n}</strong><span>{l}</span></li>)}
+  </ul>
+  {cta && <a class="more" href="/work/">How I built them</a>}
+</div>
+<style>
+  .stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .stats li { padding: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .stats strong { font-family: var(--serif); font-size: 30px; color: var(--accent); line-height: 1.1; }
+  .stats span { font-size: 14px; color: var(--muted); }
+  .more { display: inline-block; margin-top: 14px; }
+</style>

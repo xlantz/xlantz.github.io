@@ -2,14 +2,24 @@
 import { site } from '../site.config';
 import { getPublishedPosts } from '../lib/posts';
 const showWriting = (await getPublishedPosts()).length > 0;
-const nav = [
-  ...(showWriting ? [{ href: '/writing/', label: 'Writing' }] : []),
-  { href: '/course/', label: 'Course' },
-  { href: '/book/', label: 'The Book' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/work/', label: 'Work' },
-  { href: '/about/', label: 'About' },
-];
+const writing = showWriting ? [{ href: '/writing/', label: 'Writing' }] : [];
+const nav = site.focus === 'finance'
+  ? [
+      { href: '/work/', label: 'Work' },
+      ...writing,
+      { href: '/projects/', label: 'Projects' },
+      { href: '/course/', label: 'Course' },
+      { href: '/book/', label: 'The Book' },
+      { href: '/about/', label: 'About' },
+    ]
+  : [
+      ...writing,
+      { href: '/course/', label: 'Course' },
+      { href: '/book/', label: 'The Book' },
+      { href: '/projects/', label: 'Projects' },
+      { href: '/work/', label: 'Work' },
+      { href: '/about/', label: 'About' },
+    ];
 ---
 <header class="wrap site-header">
   <a href="/" class="brand">{site.name}</a>
